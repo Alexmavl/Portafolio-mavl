@@ -133,6 +133,17 @@ export const socialLinks = [
 ];
 
 export const certificaciones: Certification[] = [
+
+   {
+    id: "certificado-SQL-Inguat",
+    titulo: "Certificado Administración de Bases de Datos Microsoft SQL Server",
+    institucion: "El Instituto Técnico de Capacitación y Productividad",
+    descripcion: "Certificado que acredita que ha participado en el curso Administración de Bases de Datos Microsoft SQL Server",
+    imagen: "/proyectos/Constancia _SQL_Inguat.png",
+    fecha: "2025",
+    color: "from-blue-500 to-purple-500"
+  },
+
   {
     id: "certificado-general",
     titulo: "Certificado de Finalización",
