@@ -48,7 +48,7 @@ export const proyectos: Project[] = [
   {
     id: "poke-api",
     titulo: "API Pokemón",
-    subtitulo: "C# - Consumo de API",
+    subtitulo: "React - Consumo de API",
     descripcion: `Aplicación que consume la API de Pokemón para mostrar información detallada de diferentes pokemones con interfaz moderna y responsiva.`,
     tecnologias: ["React", "TypeScript", "Tailwindcss"],
     icono: <CodeIcon />,

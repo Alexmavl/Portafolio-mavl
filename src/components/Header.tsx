@@ -8,7 +8,7 @@ import { useHideOnScroll } from "../hooks/useHideOnScroll";
 
 const Header: FC = () => {
   const handleDownloadCV = () => {
-    window.open("/Marvin_Vásquez_Actualizado_CV.pdf", "_blank", "noopener,noreferrer");
+    window.open("/marvin-vasquez-cv.pdf", "_blank", "noopener,noreferrer");
   };
 
   const isHeaderHidden = useHideOnScroll();
