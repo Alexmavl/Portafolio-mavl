@@ -1,0 +1,12 @@
+---
+import { tecnologias, type TechId } from "../data/tecnologias";
+
+interface Props {
+  id: TechId;
+}
+
+const tecnologia = tecnologias[Astro.props.id];
+const invertir = "invertir" in tecnologia && tecnologia.invertir;
+---
+
+<img src={tecnologia.icono} alt="" width="22" height="22" class:list={["icono", { inv: invertir }]} loading="lazy" />{tecnologia.nombre}

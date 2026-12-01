@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import Hero from "../components/Hero.astro";
+import ProyectoCard from "../components/ProyectoCard.astro";
+import Experiencia from "../components/Experiencia.astro";
+import Stack from "../components/Stack.astro";
+import Certificaciones from "../components/Certificaciones.astro";
+import Contacto from "../components/Contacto.astro";
+import Palabras from "../components/Palabras.astro";
+import { obtenerDestacados, obtenerProyectos } from "../lib/proyectos";
+import { perfil } from "../data/perfil";
+
+const [destacados, todos] = await Promise.all([obtenerDestacados(), obtenerProyectos()]);
+---
+
+<Base
+  titulo={`${perfil.nombre} | ${perfil.rol}`}
+  descripcion={`${perfil.rol} en ${perfil.pais}. Sistemas de gestión con .NET, Node.js, React, SQL Server y PostgreSQL.`}
+  esInicio
+>
+  <Hero />
+
+  <section class="section" id="proyectos">
+    <div class="wrap">
+      <div class="section-head">
+        <div><p class="eyebrow" data-reveal>01 · proyectos</p><h2 class="h2 split" data-split><Palabras texto="Proyectos destacados" /></h2></div>
+        <a class="link" href="/proyectos/" data-reveal>Ver los {todos.length} proyectos <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+      <p class="section-lead" data-reveal>Sistemas de gestión de punta a punta: modelo de datos, API y la interfaz que usa la gente.</p>
+      <div class="grid-proyectos">
+        {destacados.map((p, i) => <ProyectoCard proyecto={p} retraso={i * 0.12} />)}
+      </div>
+    </div>
+  </section>
+
+  <Experiencia totalProyectos={todos.length} />
+  <Stack />
+  <Certificaciones />
+  <Contacto />
+</Base>

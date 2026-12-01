@@ -1,0 +1,17 @@
+---
+// Parte un título en palabras durante el build (no en el navegador): así no hay parpadeo
+// al cargar y el título se ve completo aunque JavaScript falle.
+// Los lectores de pantalla leen la frase entera desde el texto oculto, no palabra por palabra.
+interface Props {
+  texto: string;
+  // Palabras que van en el color de acento.
+  resaltar?: readonly string[];
+}
+
+const { texto, resaltar = [] } = Astro.props;
+const palabras = texto.split(/\s+/).filter(Boolean);
+---
+
+<span class="sr-only">{texto}</span><span aria-hidden="true">{palabras.map((palabra, i) => (
+  <Fragment><span class="w"><span class:list={[{ accent: resaltar.includes(palabra) }]} style={`--i:${i}`}>{palabra}</span></span>{i < palabras.length - 1 && " "}</Fragment>
+))}</span>

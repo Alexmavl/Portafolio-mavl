@@ -1,0 +1,158 @@
+---
+import { perfil, redes, stackPorArea } from "../data/perfil";
+
+// Un segmento es un trozo de texto con su color de sintaxis.
+type Clase = "k" | "t" | "s" | "c";
+interface Segmento { t: string; c?: Clase }
+type Linea = Segmento[];
+type Valor = string | boolean | readonly string[];
+
+const ANCHO_CAMPO = 10;
+
+function valorASegmentos(valor: Valor): Segmento[] {
+  if (typeof valor === "boolean") return [{ t: String(valor), c: "k" }];
+  if (typeof valor === "string") return [{ t: `"${valor}"`, c: "s" }];
+  const items = valor.flatMap((v, i) => [{ t: `"${v}"`, c: "s" as const }, ...(i < valor.length - 1 ? [{ t: ", " }] : [])]);
+  return [{ t: "[" }, ...items, { t: "]" }];
+}
+
+const campoCs = (nombre: string, valor: Valor, coma = true): Linea =>
+  [{ t: `    ${nombre.padEnd(ANCHO_CAMPO)} = ` }, ...valorASegmentos(valor), { t: coma ? "," : "" }];
+
+const campoTs = (nombre: string, valor: string): Linea =>
+  [{ t: `  ${`${nombre}:`.padEnd(ANCHO_CAMPO)}` }, { t: `"${valor}"`, c: "s" }, { t: "," }];
+
+// Perfil.cs: los datos de perfil.ts escritos como un objeto de C#.
+const lineasCs: Linea[] = [
+  [{ t: "// Quién soy, en C#", c: "c" }],
+  [{ t: "var", c: "k" }, { t: " marvin = " }, { t: "new", c: "k" }, { t: " " }, { t: "Desarrollador", c: "t" }],
+  [{ t: "{" }],
+  campoCs("Nombre", perfil.nombre),
+  campoCs("Rol", perfil.rol),
+  campoCs("Empresa", perfil.empresa),
+  campoCs("Ubicacion", perfil.ubicacion),
+  campoCs("Estudios", perfil.estudios),
+  ...Object.entries(stackPorArea).map(([area, tecnologias]) => campoCs(area, tecnologias)),
+  campoCs("Filosofia", perfil.filosofia),
+  campoCs("Disponible", perfil.disponible, false),
+  [{ t: "};" }],
+];
+
+// contacto.ts: cómo encontrarte, como objeto de TypeScript.
+const lineasTs: Linea[] = [
+  [{ t: "// Cómo encontrarme", c: "c" }],
+  [{ t: "export const", c: "k" }, { t: " contacto = {" }],
+  campoTs("email", perfil.email),
+  campoTs("linkedin", redes.linkedin.usuario),
+  campoTs("github", redes.github.usuario),
+  campoTs("pais", perfil.pais),
+  [{ t: "} " }, { t: "as const", c: "k" }, { t: ";" }],
+];
+
+// Tiempos de la animación de "escritura" (segundos).
+const INICIO_S = 0.9; // la primera pestaña espera a que entre el hero
+const PASO_S = 0.32; // entre una línea y la siguiente
+const PASO_SEGUNDA_PESTANA_S = 0.3; // la segunda se escribe al abrirla, un poco más rápido
+const PAUSA_TERMINAL_S = 0.4; // la terminal aparece un instante después de la última línea
+const retrasoTerminal = INICIO_S + lineasCs.length * PASO_S + PAUSA_TERMINAL_S;
+
+const pestanas = [
+  { id: "cs", archivo: "Perfil.cs", lineas: lineasCs, inicio: INICIO_S, paso: PASO_S, comando: "dotnet run", salida: "✓ Disponible para nuevos proyectos" },
+  { id: "ts", archivo: "contacto.ts", lineas: lineasTs, inicio: 0, paso: PASO_SEGUNDA_PESTANA_S, comando: "npx tsx contacto.ts", salida: "✓ Te respondo pronto" },
+];
+const [primera] = pestanas;
+---
+
+<div class="app" data-tilt-objetivo>
+  <div class="app-bar" role="tablist" aria-label="Mi perfil en código">
+    <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+    {pestanas.map((p, i) => (
+      <button class="tab" type="button" role="tab" id={`tab-${p.id}`} aria-controls={`code-${p.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? "0" : "-1"} data-cmd={p.comando} data-out={p.salida}>
+        {p.archivo}
+      </button>
+    ))}
+  </div>
+  {pestanas.map((p, i) => (
+    <div class="code" id={`code-${p.id}`} role="tabpanel" aria-labelledby={`tab-${p.id}`} hidden={i !== 0} tabindex="0">
+      {p.lineas.map((linea, n) => (
+        <span class="line" style={`animation-delay:${(p.inicio + n * p.paso).toFixed(2)}s`}>
+          <span class="n" aria-hidden="true">{n + 1}</span>{linea.map((s) => (s.c ? <span class={s.c}>{s.t}</span> : s.t))}{n === p.lineas.length - 1 && <span class="caret" aria-hidden="true" />}
+        </span>
+      ))}
+    </div>
+  ))}
+  <div class="term" style={`animation-delay:${retrasoTerminal.toFixed(2)}s`}>
+    $ <span data-term-cmd>{primera.comando}</span>&nbsp;&nbsp;<span class="ok" data-term-out>{primera.salida}</span>
+  </div>
+</div>
+
+<script>
+  import { $, $$ } from "../scripts/entorno";
+
+  // Pestañas según el patrón ARIA (APG Tabs): un solo punto de Tab en la lista,
+  // ←/→ cambian de pestaña, Inicio/Fin van a la primera/última.
+  const lista = $(".app [role=tablist]");
+  const pestanas = $$<HTMLButtonElement>(".app [role=tab]");
+  const comando = $("[data-term-cmd]");
+  const salida = $("[data-term-out]");
+
+  function activar(pestana: HTMLButtonElement, enfocar: boolean): void {
+    for (const p of pestanas) {
+      const activa = p === pestana;
+      p.setAttribute("aria-selected", String(activa));
+      p.tabIndex = activa ? 0 : -1;
+      const panel = $(`#${p.getAttribute("aria-controls")}`);
+      if (panel) panel.hidden = !activa;
+    }
+    // Cada pestaña "ejecuta" su archivo en la terminal.
+    if (comando) comando.textContent = pestana.dataset.cmd ?? "";
+    if (salida) salida.textContent = pestana.dataset.out ?? "";
+    if (enfocar) pestana.focus();
+  }
+
+  const DESTINO: Record<string, (actual: number, total: number) => number> = {
+    ArrowRight: (i, n) => (i + 1) % n,
+    ArrowLeft: (i, n) => (i - 1 + n) % n,
+    Home: () => 0,
+    End: (_i, n) => n - 1,
+  };
+
+  pestanas.forEach((pestana) => pestana.addEventListener("click", () => activar(pestana, false)));
+  lista?.addEventListener("keydown", (e) => {
+    const calcular = DESTINO[e.key];
+    const actual = pestanas.indexOf(document.activeElement as HTMLButtonElement);
+    if (!calcular || actual < 0) return;
+    e.preventDefault();
+    activar(pestanas[calcular(actual, pestanas.length)], true);
+  });
+</script>
+
+<style>
+  .app { background: var(--surface); border-radius: var(--r-lg); overflow: hidden; font: 400 13.5px/1.75 var(--mono); box-shadow: 0 30px 80px rgba(0,0,0,.35); transition: transform .5s var(--ease-out); transform: perspective(1200px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+  .app-bar { display: flex; align-items: center; padding: 0 12px; background: var(--bg-2); border-bottom: 1px solid var(--border); }
+  .dots { display: flex; gap: 6px; margin-right: 12px; }
+  .dots i { width: 10px; height: 10px; border-radius: 50%; background: var(--border-2); transition: background-color .3s; }
+  :global(.app-wrap:hover) .dots i:nth-child(1) { background: #ff5f57; }
+  :global(.app-wrap:hover) .dots i:nth-child(2) { background: #febc2e; }
+  :global(.app-wrap:hover) .dots i:nth-child(3) { background: #28c840; }
+  .tab { min-height: 44px; padding: 11px 14px; color: var(--faint); font: 400 12px var(--mono); background: none; border: 0; border-top: 2px solid transparent; cursor: pointer; transition: color .2s; }
+  .tab:hover { color: var(--muted); }
+  .tab[aria-selected="true"] { color: var(--text); background: var(--surface); border-top-color: var(--accent); }
+  .code { padding: 18px 20px; min-height: 300px; overflow-x: auto; scrollbar-width: thin; scrollbar-color: var(--border-2) transparent; }
+  .code[hidden] { display: none; }
+  .line { display: block; white-space: pre; clip-path: inset(0 100% 0 0); animation: type .45s steps(28) forwards; }
+  .n { display: inline-block; width: 26px; color: #4a5160; }
+  @keyframes type { to { clip-path: inset(0 0 0 0); } }
+  .k { color: var(--code-key); }
+  .t { color: var(--code-type); }
+  .s { color: var(--code-str); }
+  .c { color: var(--faint); }
+  .caret { display: inline-block; width: 8px; height: 1.1em; background: var(--accent); vertical-align: -2px; animation: blink 1s steps(1) infinite; }
+  @keyframes blink { 50% { opacity: 0; } }
+  .term { border-top: 1px solid var(--border); padding: 12px 20px; background: var(--bg-2); color: var(--muted); font-size: 12px; opacity: 0; animation: enter .5s var(--ease-out) forwards; }
+  .ok { color: var(--code-type); }
+
+  @media (max-width: 1200px) and (min-width: 961px) { .app { font-size: 11.5px; } .code { padding: 16px 14px; } }
+  @media (max-width: 720px) { .app { font-size: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .line { clip-path: none; } .app { transform: none; } }
+</style>

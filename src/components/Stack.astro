@@ -1,0 +1,84 @@
+---
+import IconoTecnologia from "./IconoTecnologia.astro";
+import Palabras from "./Palabras.astro";
+import { gruposStack, todasLasTecnologias } from "../data/tecnologias";
+---
+
+<section class="section" id="stack">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>03 · stack</p>
+    <h2 class="h2 split" data-split><Palabras texto="Herramientas con las que trabajo" /></h2>
+    <p class="section-lead" data-reveal>Backend en .NET y Node.js, datos en SQL Server, PostgreSQL y MySQL, contenedores con Docker e interfaz en React.</p>
+  </div>
+
+  <!-- Cinta animada: la lista va dos veces para que el bucle no tenga corte; la copia se oculta a lectores de pantalla -->
+  <div class="marquee" data-reveal>
+    <div class="marquee-track">
+      {[false, true].map((esCopia) => todasLasTecnologias.map((id) => (
+        <span class="chip" aria-hidden={esCopia ? "true" : undefined}><IconoTecnologia id={id} /></span>
+      )))}
+    </div>
+  </div>
+
+  <div class="wrap">
+    <!-- Etiqueta fija y aria-pressed para el estado: el lector de pantalla dice "Pausar cinta de tecnologías, presionado" -->
+    <div class="marquee-ctrl">
+      <button type="button" data-marquee-btn aria-pressed="false"><span class="glifo" aria-hidden="true">❚❚</span> Pausar cinta de tecnologías</button>
+    </div>
+    <div class="stack-groups">
+      {gruposStack.map((grupo, g) => (
+        <div class="stack-group glow" data-reveal style={`--d:${g * 0.1}s`}>
+          <h3>// {grupo.titulo}</h3>
+          <ul class="techs">
+            {grupo.ids.map((id, i) => <li class="tech" style={`--i:${i}`}><IconoTecnologia id={id} /></li>)}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { $, $$ } from "../scripts/entorno";
+
+  // Todo lo que se mueve más de 5 segundos necesita un botón de pausa (WCAG 2.2.2).
+  const cinta = $(".marquee");
+  $$<HTMLButtonElement>("[data-marquee-btn]").forEach((boton) => boton.addEventListener("click", () => {
+    const pausada = cinta?.classList.toggle("is-paused") ?? false;
+    boton.setAttribute("aria-pressed", String(pausada));
+    const glifo = boton.querySelector(".glifo");
+    if (glifo) glifo.textContent = pausada ? "▶" : "❚❚";
+  }));
+</script>
+
+<style>
+  .marquee { position: relative; overflow: hidden; margin: 0 0 32px; padding: 6px 0; -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent); }
+  .marquee-track { display: flex; gap: 14px; width: max-content; animation: marquee 36s linear infinite; }
+  .marquee:hover .marquee-track, .marquee:global(.is-paused) .marquee-track { animation-play-state: paused; }
+  /* Se desplaza media pista (una copia completa) más medio espacio (gap 14px / 2) para que el bucle empalme exacto */
+  @keyframes marquee { to { transform: translateX(calc(-50% - 7px)); } }
+  .chip { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--border); border-radius: 999px; background: var(--surface); font-size: 15px; white-space: nowrap; }
+  .chip :global(.icono), .tech :global(.icono) { width: 22px; height: 22px; }
+  .marquee-ctrl { display: flex; justify-content: flex-end; margin: -20px 0 24px; }
+  .marquee-ctrl button { font: 400 12px var(--mono); color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; }
+  .marquee-ctrl button[aria-pressed="true"] { color: var(--text); border-color: var(--accent); }
+  .stack-groups { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .stack-group { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 24px; }
+  h3 { font: 500 14px var(--mono); color: var(--muted); margin: 0 0 18px; }
+  .techs { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 10px; list-style: none; margin: 0; padding: 0; }
+  .tech { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-md); font-size: 14px; background: var(--bg-2); transition: translate .3s var(--ease-out), border-color .25s; }
+  .tech:hover { translate: 0 -3px; border-color: var(--border-2); }
+  /* Los íconos entran en cascada, solo si hay JavaScript */
+  :global(.js) .tech { opacity: 0; transform: scale(.9); transition: transform .5s var(--ease-out) calc(var(--i, 0) * 50ms), opacity .5s calc(var(--i, 0) * 50ms), translate .3s var(--ease-out), border-color .25s; }
+  :global(.js) .stack-group:global(.is-in) .tech { opacity: 1; transform: none; }
+  .tech :global(.icono) { transition: transform .45s var(--ease-out); }
+  .tech:hover :global(.icono) { transform: rotate(-10deg) scale(1.18); }
+
+  @media (max-width: 960px) { .stack-groups { grid-template-columns: 1fr; } }
+  @media (prefers-reduced-motion: reduce) {
+    .marquee-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+    .marquee-track [aria-hidden="true"] { display: none; }
+    .marquee-ctrl { display: none; }
+    :global(.js) .tech { opacity: 1; transform: none; }
+  }
+</style>

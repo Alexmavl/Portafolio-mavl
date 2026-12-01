@@ -1,0 +1,67 @@
+---
+import Palabras from "./Palabras.astro";
+import { perfil, redes } from "../data/perfil";
+---
+
+<section class="section contact" id="contacto">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>05 · contacto</p>
+    <h2 class="h2 split" data-split><Palabras texto="¿Tienes un sistema por construir?" /></h2>
+    <p class="section-lead" data-reveal>Escríbeme y te respondo. El clic copia mi correo.</p>
+    <div data-reveal>
+      <button class="email-btn" type="button" data-email={perfil.email} aria-label={`Copiar correo ${perfil.email}`}>{perfil.email}</button>
+      <span class="email-hint" id="emailHint" aria-live="polite"></span>
+    </div>
+    <div class="socials" data-reveal>
+      {Object.values(redes).map((r) => (
+        <a class="btn btn-line magnetic" href={r.url} target="_blank" rel="noopener noreferrer">{r.nombre}<span class="sr-only"> (se abre en una pestaña nueva)</span></a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { $ } from "../scripts/entorno";
+
+  const AVISO_MS = 2200;
+  const boton = $<HTMLButtonElement>("[data-email]");
+  const aviso = $("#emailHint");
+  let temporizador: number | undefined;
+
+  boton?.addEventListener("click", async () => {
+    const correo = boton.dataset.email ?? "";
+    try {
+      await navigator.clipboard.writeText(correo);
+    } catch {
+      // Sin acceso al portapapeles (permiso denegado o contexto no seguro): se abre el cliente de correo.
+      window.location.href = `mailto:${correo}`;
+      return;
+    }
+    if (aviso) {
+      // Se vacía primero para que el lector de pantalla lo anuncie también en un segundo clic.
+      aviso.textContent = "";
+      window.setTimeout(() => { aviso.textContent = "✓ Correo copiado"; }, 50);
+    }
+    boton.classList.remove("copied");
+    void boton.offsetWidth; // reinicia la animación si se copia dos veces seguidas
+    boton.classList.add("copied");
+    window.clearTimeout(temporizador);
+    temporizador = window.setTimeout(() => { if (aviso) aviso.textContent = ""; }, AVISO_MS);
+  });
+</script>
+
+<style>
+  .contact { position: relative; isolation: isolate; text-align: center; overflow: hidden; }
+  .contact::before { content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; translate: -50% -50%; background: radial-gradient(circle, rgba(123,147,255,.12), transparent 60%); z-index: -1; animation: breathe 7s ease-in-out infinite; }
+  @keyframes breathe { 50% { transform: scale(1.15); opacity: .7; } }
+  .h2 { font-size: clamp(40px, 6vw, 72px); }
+  .section-lead { margin: 0 auto 32px; }
+  .email-btn { position: relative; overflow: hidden; font: 500 clamp(18px, 2.4vw, 26px) var(--mono); color: var(--text); background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-md); padding: 16px 24px; cursor: pointer; transition: border-color .25s, transform .35s var(--ease-out); }
+  .email-btn::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 35%, rgba(123,147,255,.25) 50%, transparent 65%); transform: translateX(-120%); }
+  .email-btn:hover { border-color: var(--accent); transform: translateY(-2px); }
+  .email-btn:hover::after { transform: translateX(120%); transition: transform .9s var(--ease-out); }
+  .email-btn:global(.copied) { border-color: var(--accent-2); animation: bump .4s var(--ease-out); }
+  @keyframes bump { 40% { transform: scale(1.04); } }
+  .email-hint { display: block; margin-top: 10px; font-size: 13px; color: var(--accent-2); min-height: 1.4em; }
+  .socials { display: flex; justify-content: center; gap: 12px; margin-top: 32px; flex-wrap: wrap; }
+</style>

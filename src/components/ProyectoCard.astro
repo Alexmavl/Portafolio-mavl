@@ -1,0 +1,54 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  proyecto: CollectionEntry<"proyectos">;
+  // Nivel del título según la página: h3 bajo el h2 de la portada, h2 bajo el h1 de /proyectos.
+  nivel?: 2 | 3;
+  // Retraso escalonado de la entrada cuando hay varias tarjetas seguidas.
+  retraso?: number;
+}
+
+const { proyecto, nivel = 3, retraso = 0 } = Astro.props;
+const { titulo, resumen, stack, imagen, imagenAlt, privado } = proyecto.data;
+const Titulo = nivel === 2 ? "h2" : "h3";
+const ETIQUETAS_VISIBLES = 3;
+// El nombre de transición conecta la imagen de la tarjeta con la portada del caso de estudio.
+const nombreTransicion = `proyecto-${proyecto.id}`;
+---
+
+<a class="project glow" href={`/proyectos/${proyecto.id}/`} data-reveal style={`--d:${retraso}s`}>
+  <div class="shot">
+    <Image src={imagen} alt={imagenAlt} widths={[480, 800, 1200]} sizes="(max-width: 720px) 92vw, (max-width: 960px) 46vw, 380px" style={`view-transition-name:${nombreTransicion}`} />
+  </div>
+  <div class="body">
+    <Titulo class="titulo">{titulo}</Titulo>
+    <p>{resumen}</p>
+    <ul class="tags">{stack.slice(0, ETIQUETAS_VISIBLES).map((t) => <li>{t}</li>)}</ul>
+    <div class="foot">
+      <span class="more link">Ver caso de estudio <span class="arrow" aria-hidden="true">→</span></span>
+      {privado && <span class="badge-private"><span aria-hidden="true">🔒</span> Código privado</span>}
+    </div>
+  </div>
+</a>
+
+<style>
+  /* La entrada (opacity/transform de [data-reveal]) y el hover (translate) usan propiedades
+     distintas para que una transición no anule a la otra. */
+  .project { display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-lg); transition: opacity .7s var(--ease-out) var(--d, 0s), transform .7s var(--ease-out) var(--d, 0s), translate .35s var(--ease-out), border-color .3s; }
+  .project:hover { translate: 0 -4px; }
+  .shot { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-2); border-radius: var(--r-lg) var(--r-lg) 0 0; }
+  .shot :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: top; transition: scale .7s var(--ease-out); }
+  /* La captura se descubre de arriba abajo, solo si hay JavaScript */
+  :global(.js) .shot :global(img) { clip-path: inset(0 0 100% 0); }
+  :global(.js) .project:global(.is-in) .shot :global(img) { clip-path: inset(0 0 0 0); transition: clip-path 1s var(--ease-out) calc(var(--d, 0s) + .15s), scale .7s var(--ease-out); }
+  .project:hover .shot :global(img) { scale: 1.04; }
+  .body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .titulo { font: 500 20px var(--display); letter-spacing: -.01em; margin: 0; }
+  p { color: var(--muted); font-size: 14px; margin: 0; flex: 1; }
+  .tags { margin-top: 6px; }
+  .project:hover .tags :global(li) { border-color: var(--border-2); color: var(--text); }
+  .foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 10px; font-size: 14px; }
+  @media (prefers-reduced-motion: reduce) { :global(.js) .shot :global(img) { clip-path: none; } }
+</style>
