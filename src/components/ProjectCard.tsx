@@ -1,6 +1,7 @@
 import type { FC } from "react";
 import { motion } from "framer-motion";
-import { techIcons, GitHubIcon, ExternalLinkIcon } from "./Icons";
+import { GitHubIcon, ExternalLinkIcon } from "./Icons";
+import { techIcons } from "../techIcons";
 import type { Project } from "../data.tsx";
 
 interface ProjectCardProps {
