@@ -102,7 +102,6 @@ export const socialLinks = [
     name: "LinkedIn",
     icon: <FaLinkedin />,
     url: "https://www.linkedin.com/in/marvin-vasquez-27557397/",
-    color: "#0077B5",
     hoverColor: "#005582",
     bgGradient: "from-blue-600 to-blue-700"
   },
@@ -110,7 +109,6 @@ export const socialLinks = [
     name: "Facebook",
     icon: <FaFacebook />,
     url: "https://www.facebook.com/alexito.vasquez1/",
-    color: "#1877F2",
     hoverColor: "#166FE5",
     bgGradient: "from-blue-500 to-blue-600"
   },
@@ -118,15 +116,13 @@ export const socialLinks = [
     name: "GitHub",
     icon: <FaGithub />,
     url: "https://github.com/Alexmavl",
-    color: "#333",
-    hoverColor: "#24292e",
+    hoverColor: "#f0f6fc",
     bgGradient: "from-gray-700 to-gray-800"
   },
   {
     name: "WhatsApp",
     icon: <FaWhatsapp />,
     url: "https://wa.me/50233585075?text=Hola%20Marvin%2C%20vi%20tu%20portafolio%20y%20me%20gustaría%20contactarte.",
-    color: "#25D366",
     hoverColor: "#128C7E",
     bgGradient: "from-green-500 to-green-600"
   }

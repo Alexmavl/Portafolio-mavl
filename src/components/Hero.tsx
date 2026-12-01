@@ -93,13 +93,12 @@ const Hero: FC = () => {
                     👋 ¡Hola! Soy
                   </motion.span>
 
-                  <motion.h5
+                  <motion.h1
                     className="text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white leading-tight"
                     variants={itemVariants}
                   >
-                    Marvin
-                    Vásquez López
-                  </motion.h5>
+                    Marvin Vásquez López
+                  </motion.h1>
                 </motion.div>
 
                 {/* ROL ACTUAL */}
@@ -112,14 +111,6 @@ const Hero: FC = () => {
                     Analista Programador
                   </span>
                 </motion.div>
-
-                {/* DESCRIPCIÓN */}
-                <motion.p
-                  className="text-white/80 text-sm sm:text-base leading-relaxed mb-4"
-                  variants={itemVariants}
-                >
-
-                </motion.p>
 
                 {/* INFORMACIÓN ADICIONAL */}
                 <motion.div
@@ -206,13 +197,14 @@ const Hero: FC = () => {
                   className="flex gap-4 sm:gap-6 justify-center lg:justify-start"
                   variants={itemVariants}
                 >
-                  {socialLinks.map((social, index) => (
+                  {socialLinks.map((social) => (
                     <motion.a
-                      key={index}
+                      key={social.name}
                       href={social.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className={`${social.color} text-2xl sm:text-3xl transition-colors duration-300`}
+                      aria-label={`${social.name} (se abre en una pestaña nueva)`}
+                      className="text-white/80 text-2xl sm:text-3xl transition-colors duration-300"
                       whileHover={{
                         scale: 1.3,
                         rotate: [0, -10, 10, 0],

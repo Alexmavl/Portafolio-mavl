@@ -89,13 +89,15 @@ const Header: FC = () => {
         animate={{ y: showHeader ? 0 : -100 }}
         transition={{ type: "tween" as const }}
       >
-        <nav className="max-w-7xl mx-auto px-4 py-3">
+        <nav aria-label="Navegación principal" className="max-w-7xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
 
             {/* LOGO */}
-            <motion.div
-              className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center font-bold text-sm sm:text-base rounded-full 
-                         bg-gradient-to-tr from-cyan-400/30 to-indigo-500/20 ring-2 ring-cyan-400 text-white 
+            <motion.button
+              type="button"
+              aria-label="Ir al inicio"
+              className="w-10 h-10 sm:w-12 sm:h-12 flex items-center justify-center font-bold text-sm sm:text-base rounded-full
+                         bg-gradient-to-tr from-cyan-400/30 to-indigo-500/20 ring-2 ring-cyan-400 text-white
                          shadow-[0_0_25px_rgba(34,211,238,0.3)] hover:shadow-cyan-500/30 transition-shadow duration-300 select-none cursor-pointer"
               initial={{ y: 0 }}
               animate={{ y: [0, -3, 0] }}
@@ -104,7 +106,7 @@ const Header: FC = () => {
               onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
             >
               MV
-            </motion.div>
+            </motion.button>
 
 
             <ul className="hidden md:flex items-center gap-2 lg:gap-4 text-base font-medium bg-white/5 px-2 py-1.5 rounded-full border border-white/10">
@@ -112,6 +114,7 @@ const Header: FC = () => {
                 <li key={item.href} className="relative">
                   <Link
                     to={item.href.replace("#", "")}
+                    href={item.href}
                     smooth={true}
                     duration={500}
                     spy={true}
@@ -167,8 +170,11 @@ const Header: FC = () => {
 
 
               <motion.button
-                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                aria-label="Abrir menú"
+                type="button"
+                onClick={() => setIsMobileMenuOpen((isOpen) => !isOpen)}
+                aria-label={isMobileMenuOpen ? "Cerrar menú" : "Abrir menú"}
+                aria-expanded={isMobileMenuOpen}
+                aria-controls="menu-movil"
                 whileHover={{ scale: 1.1 }}
                 whileTap={{ scale: 0.9 }}
                 className="md:hidden w-10 h-10 flex items-center justify-center text-white hover:text-cyan-300 transition-colors duration-200"
@@ -206,12 +212,13 @@ const Header: FC = () => {
               animate="visible"
               exit="hidden"
             >
-              <nav className="p-6">
+              <nav id="menu-movil" aria-label="Navegación móvil" className="p-6">
                 <ul className="space-y-1">
                   {navItems.map((item) => (
                     <motion.li key={item.href} variants={menuItemVariants}>
                       <Link
                         to={item.href.replace("#", "")}
+                        href={item.href}
                         smooth={true}
                         duration={500}
                         spy={true}

@@ -98,26 +98,33 @@ const Projects: FC = () => {
               </motion.div>
             </AnimatePresence>
             {page < proyectos.length - 1 && (
-              <div
-                className="absolute right-0 top-1/2 z-10 cursor-pointer"
+              <button
+                type="button"
+                aria-label="Proyecto siguiente"
+                className="absolute right-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full text-white bg-black/40 hover:bg-black/60 transition-colors cursor-pointer"
                 onClick={() => paginate(1)}
               >
                 <ChevronRightIcon />
-              </div>
+              </button>
             )}
             {page > 0 && (
-              <div
-                className="absolute left-0 top-1/2 z-10 cursor-pointer"
+              <button
+                type="button"
+                aria-label="Proyecto anterior"
+                className="absolute left-0 top-1/2 -translate-y-1/2 z-10 w-11 h-11 flex items-center justify-center rounded-full text-white bg-black/40 hover:bg-black/60 transition-colors cursor-pointer"
                 onClick={() => paginate(-1)}
               >
                 <ChevronLeftIcon />
-              </div>
+              </button>
             )}
           </div>
           <div className="flex justify-center space-x-3 mt-8">
-            {proyectos.map((_, index) => (
+            {proyectos.map((proyecto, index) => (
               <button
-                key={index}
+                key={proyecto.id}
+                type="button"
+                aria-label={`Ver proyecto ${index + 1}: ${proyecto.titulo}`}
+                aria-current={index === page ? "true" : undefined}
                 onClick={() => setPage([index, index > page ? 1 : -1])}
                 className={`w-3 h-3 rounded-full transition-all duration-300 ${index === page
                   ? "bg-cyan-400 scale-125"
