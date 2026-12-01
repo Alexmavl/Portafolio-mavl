@@ -80,7 +80,7 @@ const Hero: FC = () => {
             whileInView="visible"
             exit="exit"
             variants={containerVariants}
-            viewport={{ once: false, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.2 }}
           >
 
             {/* LAYOUT PRINCIPAL */}
@@ -258,8 +258,12 @@ const Hero: FC = () => {
 
                   {/* Imagen principal */}
                   <motion.img
-                    src="/ImagenesPortafolio/FotoPerfil2.jpg"
+                    src="/ImagenesPortafolio/foto-perfil.webp"
                     alt="Marvin Alexander Vásquez López"
+                    width={512}
+                    height={683}
+                    fetchPriority="high"
+                    decoding="async"
                     className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-64 lg:h-64 object-cover rounded-full border-4 shadow-2xl"
                     style={{ borderColor: "#67e8f9" }}
                     whileHover={{

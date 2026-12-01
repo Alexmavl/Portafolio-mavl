@@ -20,6 +20,7 @@ const ProjectCard: FC<ProjectCardProps> = ({ proyecto }) => {
           alt={proyecto.titulo}
           className="w-full h-full object-contain transition-transform duration-700 group-hover:scale-105"
           loading="lazy"
+          decoding="async"
         />
         <div
           className={`absolute inset-0 bg-gradient-to-br ${proyecto.color} opacity-10 group-hover:opacity-20 transition-opacity duration-500`}

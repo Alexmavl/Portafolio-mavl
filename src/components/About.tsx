@@ -14,7 +14,7 @@ const About: FC = () => {
       initial={{ opacity: 0 }}
       whileInView={{ opacity: 1 }}
       transition={{ duration: 0.8 }}
-      viewport={{ once: false, amount: 0.2 }}
+      viewport={{ once: true, amount: 0.2 }}
     >
       <div className="max-w-7xl mx-auto w-full">
         <SectionCard>
@@ -24,7 +24,7 @@ const About: FC = () => {
             initial={{ opacity: 0, y: -30 }}
             whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            viewport={{ once: false }}
+            viewport={{ once: true }}
           >
             Sobre Mí
           </motion.h2>
@@ -35,14 +35,14 @@ const About: FC = () => {
               initial={{ opacity: 0, x: -50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
             >
               <motion.h3
                 className="text-xl sm:text-2xl font-semibold text-white mb-6 flex items-center gap-3"
                 initial={{ opacity: 0, y: -20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.5 }}
-                viewport={{ once: false }}
+                viewport={{ once: true }}
               >
                 <FaCode className="text-cyan-400" />
                 Habilidades Técnicas
@@ -53,7 +53,7 @@ const About: FC = () => {
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 0.6, delay: 0.1 }}
-                viewport={{ once: false }}
+                viewport={{ once: true }}
               >
                 Soy autodidacta, curioso y enfocado en aprender continuamente.
                 Aprovecho mis fortalezas para mejorar cada día y reconozco mis
@@ -68,7 +68,7 @@ const About: FC = () => {
                     initial={{ opacity: 0, scale: 0.95 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     transition={{ duration: 0.4, delay: index * 0.05 }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                   >
                     <div className="flex items-center justify-between font-medium text-white text-sm sm:text-base">
                       <div className="flex items-center gap-3">
@@ -83,7 +83,7 @@ const About: FC = () => {
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}
                         transition={{ duration: 1.2, ease: "easeOut" }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true }}
                       />
                     </div>
                   </motion.div>
@@ -96,7 +96,7 @@ const About: FC = () => {
               initial={{ opacity: 0, x: 50 }}
               whileInView={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.6 }}
-              viewport={{ once: false }}
+              viewport={{ once: true }}
               className="space-y-10"
             >
               {/* EDUCACIÓN */}
@@ -106,7 +106,7 @@ const About: FC = () => {
                   initial={{ opacity: 0, y: -20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5 }}
-                  viewport={{ once: false }}
+                  viewport={{ once: true }}
                 >
                   <FaGraduationCap className="text-cyan-400" />
                   Educación
@@ -118,7 +118,7 @@ const About: FC = () => {
                     initial={{ height: 0 }}
                     whileInView={{ height: "100%" }}
                     transition={{ duration: 1.5, ease: "easeInOut" }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                   />
 
                   {education.map((edu, index) => (
@@ -128,14 +128,14 @@ const About: FC = () => {
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
                       transition={{ duration: 0.5, delay: index * 0.2 }}
-                      viewport={{ once: false }}
+                      viewport={{ once: true }}
                     >
                       <motion.span
                         className="absolute -left-[41px] top-1.5 w-5 h-5 rounded-full bg-cyan-500 border-4 border-slate-900 shadow-[0_0_10px_rgba(6,182,212,0.5)]"
                         initial={{ scale: 0, opacity: 0 }}
                         whileInView={{ scale: 1, opacity: 1 }}
                         transition={{ type: "spring", stiffness: 300, delay: index * 0.2 }}
-                        viewport={{ once: false }}
+                        viewport={{ once: true }}
                       />
                       <h4 className="text-lg font-bold text-white">{edu.degree}</h4>
                       <p className="text-cyan-300 font-medium">{edu.institution}</p>
@@ -152,7 +152,7 @@ const About: FC = () => {
                   initial={{ opacity: 0, y: -20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.5, delay: 0.2 }}
-                  viewport={{ once: false }}
+                  viewport={{ once: true }}
                 >
                   <FaBriefcase className="text-cyan-400" />
                   Experiencia Laboral
@@ -164,7 +164,7 @@ const About: FC = () => {
                     initial={{ height: 0 }}
                     whileInView={{ height: "100%" }}
                     transition={{ duration: 1.5, ease: "easeInOut" }}
-                    viewport={{ once: false }}
+                    viewport={{ once: true }}
                   />
 
                   {experience.map((job, index) => (
