@@ -1,73 +1,10 @@
 import type { FC } from "react";
-import {
-  FaJs,
-  FaCss3Alt,
-  FaHtml5,
-  FaDatabase,
-  FaCode,
-  FaMicrosoft,
-  FaReact,
-  FaBootstrap,
-  FaGraduationCap,
-  FaBriefcase,
-} from "react-icons/fa";
-import { SiSharp, SiMysql, SiTypescript, SiTailwindcss } from "react-icons/si";
+import { FaCode, FaGraduationCap, FaBriefcase } from "react-icons/fa";
 import { motion } from "framer-motion";
-
-const skills = [
-  { label: "C#", icon: <SiSharp className="text-purple-400" />, level: 80 },
-  { label: ".NET Framework", icon: <FaMicrosoft className="text-blue-300" />, level: 70 },
-  { label: "JavaScript", icon: <FaJs className="text-yellow-400" />, level: 50 },
-  { label: "TypeScript", icon: <SiTypescript className="text-blue-400" />, level: 65 },
-  { label: "React", icon: <FaReact className="text-cyan-400" />, level: 70 },
-  { label: "TailwindCSS", icon: <SiTailwindcss className="text-sky-400" />, level: 75 },
-  { label: "Bootstrap", icon: <FaBootstrap className="text-purple-500" />, level: 60 },
-  { label: "CSS", icon: <FaCss3Alt className="text-blue-500" />, level: 55 },
-  { label: "HTML5", icon: <FaHtml5 className="text-orange-400" />, level: 60 },
-  { label: "jQuery", icon: <FaCode className="text-pink-400" />, level: 30 },
-  { label: "SQL Server", icon: <FaDatabase className="text-red-400" />, level: 50 },
-  { label: "MySQL", icon: <SiMysql className="text-teal-400" />, level: 50 },
-];
-
-const experience = [
-  {
-    role: "Analista Programador",
-    company: "INGUAT",
-    period: "Actualidad",
-    description: "Desarrollo en C#, .NET, JavaScript, CSS y SQL Server.",
-  },
-  {
-    role: "Sub Gerente",
-    company: "Construmart San José S.A.",
-    period: "2015 - 2021",
-    description: "Gestión de tienda, inventario, supervisión de personal.",
-  },
-  {
-    role: "Aux. Recursos Humanos",
-    company: "Ingenio Magdalena",
-    period: "2014 - 2015",
-    description: "Gestión de contratos, expedientes y control de cuadrillas.",
-  },
-  {
-    role: "Asesor de Ventas",
-    company: "Soporte de Marca S.A.",
-    period: "2013 - 2014",
-    description: "Asesoría en construcción y gestión de créditos.",
-  },
-];
-
-const education = [
-  {
-    degree: "Ingeniería en Sistemas (5to Año)",
-    institution: "Universidad Mariano Gálvez",
-    period: "En curso",
-  },
-  {
-    degree: "Perito Contador en Computación",
-    institution: "Colegio Miguel Ángel Asturias",
-    period: "2010 - 2012",
-  },
-];
+import { skills, experience, education } from "../data";
+import { technologies } from "../technologies";
+import TechIcon from "./TechIcon";
+import SectionCard from "./SectionCard";
 
 const About: FC = () => {
   return (
@@ -80,7 +17,7 @@ const About: FC = () => {
       viewport={{ once: false, amount: 0.2 }}
     >
       <div className="max-w-7xl mx-auto w-full">
-        <div className="bg-white/10 backdrop-blur-md rounded-3xl ring-1 ring-cyan-500/30 shadow-[0_0_40px_5px_rgba(56,189,248,0.2)] p-6 sm:p-8 md:p-10">
+        <SectionCard>
           {/* TÍTULO PRINCIPAL */}
           <motion.h2
             className="text-2xl sm:text-3xl font-bold text-center text-cyan-300 mb-6 sm:mb-8 md:mb-10"
@@ -126,7 +63,7 @@ const About: FC = () => {
               <div className="space-y-5">
                 {skills.map((skill, index) => (
                   <motion.div
-                    key={skill.label}
+                    key={skill.tech}
                     className="space-y-2"
                     initial={{ opacity: 0, scale: 0.95 }}
                     whileInView={{ opacity: 1, scale: 1 }}
@@ -135,8 +72,8 @@ const About: FC = () => {
                   >
                     <div className="flex items-center justify-between font-medium text-white text-sm sm:text-base">
                       <div className="flex items-center gap-3">
-                        <span className="text-xl">{skill.icon}</span>
-                        {skill.label}
+                        <span className="text-xl"><TechIcon id={skill.tech} /></span>
+                        {skill.label ?? technologies[skill.tech].label}
                       </div>
                       <span className="text-white/50 text-xs">{skill.level}%</span>
                     </div>
@@ -186,7 +123,7 @@ const About: FC = () => {
 
                   {education.map((edu, index) => (
                     <motion.div
-                      key={index}
+                      key={edu.institution}
                       className="relative"
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -232,7 +169,7 @@ const About: FC = () => {
 
                   {experience.map((job, index) => (
                     <motion.div
-                      key={index}
+                      key={job.company}
                       className="relative"
                       initial={{ opacity: 0, x: -20 }}
                       whileInView={{ opacity: 1, x: 0 }}
@@ -256,7 +193,7 @@ const About: FC = () => {
               </div>
             </motion.div>
           </div>
-        </div>
+        </SectionCard>
       </div>
     </motion.section>
   );

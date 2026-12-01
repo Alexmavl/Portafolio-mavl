@@ -1,7 +1,15 @@
 import type { FC } from "react";
 import { FaMapMarkerAlt, FaEnvelope, FaCode, FaChevronDown } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
-import { socialLinks, techStack } from "../data";
+import { contactEmail, heroStack, socialLinks } from "../data";
+import { technologies } from "../technologies";
+import TechIcon from "./TechIcon";
+import SectionCard from "./SectionCard";
+
+// Colores iniciales en rgba: Framer Motion no puede animar desde los
+// colores oklch/oklab que generan las clases de Tailwind 4.
+const MUTED_TEXT_COLOR = "rgba(255, 255, 255, 0.7)";
+const SOCIAL_ICON_COLOR = "rgba(255, 255, 255, 0.8)";
 
 // Variantes de animación optimizadas
 const containerVariants = {
@@ -67,8 +75,7 @@ const Hero: FC = () => {
     >
       <div className="max-w-7xl mx-auto px-4 w-full">
         <AnimatePresence>
-          <motion.div
-            className="bg-white/10 backdrop-blur-md rounded-3xl ring-1 ring-cyan-500/30 shadow-[0_0_40px_5px_rgba(99,102,241,0.2)] p-6 sm:p-8 md:p-10"
+          <SectionCard
             initial="hidden"
             whileInView="visible"
             exit="exit"
@@ -148,17 +155,17 @@ const Hero: FC = () => {
                     className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-2 sm:gap-3"
                     variants={techContainerVariants}
                   >
-                    {techStack.map((tech) => (
+                    {heroStack.map((techId) => (
                       <motion.div
-                        key={tech.name}
-                        className={`flex items-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 ${tech.borderColor} rounded-lg transition-all duration-300 group`}
+                        key={techId}
+                        className={`flex items-center gap-2 px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/10 ${technologies[techId].hoverBorderClass} rounded-lg transition-all duration-300 group`}
                         variants={techItemVariants}
                         whileHover={{ scale: 1.05, y: -2 }}
                       >
-                        <span className={`${tech.color} text-xl group-hover:scale-110 transition-transform`}>
-                          {tech.icon}
+                        <span className="text-xl group-hover:scale-110 transition-transform">
+                          <TechIcon id={techId} />
                         </span>
-                        <span className="text-white text-sm font-medium">{tech.name}</span>
+                        <span className="text-white text-sm font-medium">{technologies[techId].label}</span>
                       </motion.div>
                     ))}
                   </motion.div>
@@ -170,18 +177,20 @@ const Hero: FC = () => {
                   variants={itemVariants}
                 >
                   <motion.div
-                    className="flex items-center justify-center lg:justify-start gap-3 text-white/70"
+                    className="flex items-center justify-center lg:justify-start gap-3"
+                    style={{ color: MUTED_TEXT_COLOR }}
                     whileHover={{ scale: 1.02, color: "#22d3ee" }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
                     <div className="flex items-center justify-center w-8 h-8 rounded-full bg-cyan-500/20">
                       <FaEnvelope className="text-xs text-cyan-400" />
                     </div>
-                    <span className="text-sm">marvinv708@gmail.com</span>
+                    <span className="text-sm">{contactEmail}</span>
                   </motion.div>
 
                   <motion.div
-                    className="flex items-center justify-center lg:justify-start gap-3 text-white/70"
+                    className="flex items-center justify-center lg:justify-start gap-3"
+                    style={{ color: MUTED_TEXT_COLOR }}
                     whileHover={{ scale: 1.02, color: "#22d3ee" }}
                     transition={{ type: "spring", stiffness: 300 }}
                   >
@@ -204,14 +213,16 @@ const Hero: FC = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${social.name} (se abre en una pestaña nueva)`}
-                      className="text-white/80 text-2xl sm:text-3xl transition-colors duration-300"
+                      className="text-2xl sm:text-3xl"
+                      style={{ color: SOCIAL_ICON_COLOR }}
                       whileHover={{
                         scale: 1.3,
                         rotate: [0, -10, 10, 0],
                         color: social.hoverColor
                       }}
                       whileTap={{ scale: 0.9 }}
-                      transition={{ type: "spring", stiffness: 300 }}
+                      // spring solo admite 2 keyframes; el giro de 4 pasos usa tween.
+                      transition={{ type: "spring", stiffness: 300, rotate: { type: "tween", duration: 0.5 } }}
                     >
                       {social.icon}
                     </motion.a>
@@ -249,7 +260,8 @@ const Hero: FC = () => {
                   <motion.img
                     src="/ImagenesPortafolio/FotoPerfil2.jpg"
                     alt="Marvin Alexander Vásquez López"
-                    className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-64 lg:h-64 object-cover rounded-full border-4 border-cyan-300 shadow-2xl"
+                    className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 lg:w-64 lg:h-64 object-cover rounded-full border-4 shadow-2xl"
+                    style={{ borderColor: "#67e8f9" }}
                     whileHover={{
                       borderColor: "#22d3ee",
                       boxShadow: "0 0 30px rgba(34, 211, 238, 0.5)"
@@ -292,7 +304,7 @@ const Hero: FC = () => {
                 Ver mis proyectos
               </motion.button>
             </motion.div>
-          </motion.div>
+          </SectionCard>
         </AnimatePresence>
       </div>
 

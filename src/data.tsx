@@ -4,8 +4,10 @@ import {
   DatabaseIcon,
   TasksIcon,
 } from "./components/Icons";
-import { FaLinkedin, FaFacebook, FaGithub, FaWhatsapp, FaReact, FaNodeJs, FaDatabase } from "react-icons/fa";
-import { SiSharp, SiDotnet, SiJavascript, SiTypescript, SiTailwindcss, SiMysql } from "react-icons/si";
+import { FaLinkedin, FaFacebook, FaGithub, FaWhatsapp } from "react-icons/fa";
+import type { TechId } from "./technologies";
+
+export const contactEmail = "marvinv708@gmail.com";
 
 export interface Project {
   id: string;
@@ -90,11 +92,11 @@ export const proyectos: Project[] = [
 ];
 
 export const navItems = [
-  { label: "Inicio", href: "#inicio" },
-  { label: "Sobre Mí", href: "#sobre-mi" },
-  { label: "Proyectos", href: "#proyectos" },
-  { label: "Certificaciones", href: "#certificaciones" },
-  { label: "Contacto", href: "#contacto" },
+  { label: "Inicio", sectionId: "inicio" },
+  { label: "Sobre Mí", sectionId: "sobre-mi" },
+  { label: "Proyectos", sectionId: "proyectos" },
+  { label: "Certificaciones", sectionId: "certificaciones" },
+  { label: "Contacto", sectionId: "contacto" },
 ];
 
 export const socialLinks = [
@@ -160,59 +162,88 @@ export const certificaciones: Certification[] = [
   }
 ];
 
-export const techStack = [
+// Grilla "Stack Tecnológico" del Hero.
+export const heroStack: TechId[] = [
+  "csharp",
+  "dotnet",
+  "javascript",
+  "typescript",
+  "react",
+  "tailwind",
+  "nodejs",
+  "sqlserver",
+  "mysql",
+];
+
+// Etiquetas de proyecto que tienen ícono; las demás se muestran solo como texto.
+export const projectTagTech: Partial<Record<string, TechId>> = {
+  React: "react",
+  TypeScript: "typescript",
+  Tailwindcss: "tailwind",
+  "C#": "csharp",
+  ".NET MVC": "dotnet",
+  ".NET Core 9": "dotnet",
+  "SQL Server": "sqlserver",
+};
+
+export interface Skill {
+  tech: TechId;
+  level: number;
+  // Solo cuando el nombre difiere del registro de tecnologías.
+  label?: string;
+}
+
+export const skills: Skill[] = [
+  { tech: "csharp", level: 80 },
+  { tech: "dotnet", level: 70, label: ".NET Framework" },
+  { tech: "javascript", level: 50 },
+  { tech: "typescript", level: 65 },
+  { tech: "react", level: 70 },
+  { tech: "tailwind", level: 75, label: "TailwindCSS" },
+  { tech: "bootstrap", level: 60 },
+  { tech: "css", level: 55 },
+  { tech: "html", level: 60 },
+  { tech: "jquery", level: 30 },
+  { tech: "sqlserver", level: 50 },
+  { tech: "mysql", level: 50 },
+];
+
+export const experience = [
   {
-    name: "C#",
-    icon: <SiSharp />,
-    color: "text-purple-400",
-    borderColor: "hover:border-purple-400/50"
+    role: "Analista Programador",
+    company: "INGUAT",
+    period: "Actualidad",
+    description: "Desarrollo en C#, .NET, JavaScript, CSS y SQL Server.",
   },
   {
-    name: ".NET",
-    icon: <SiDotnet />,
-    color: "text-blue-300",
-    borderColor: "hover:border-blue-300/50"
+    role: "Sub Gerente",
+    company: "Construmart San José S.A.",
+    period: "2015 - 2021",
+    description: "Gestión de tienda, inventario, supervisión de personal.",
   },
   {
-    name: "JavaScript",
-    icon: <SiJavascript />,
-    color: "text-yellow-400",
-    borderColor: "hover:border-yellow-400/50"
+    role: "Aux. Recursos Humanos",
+    company: "Ingenio Magdalena",
+    period: "2014 - 2015",
+    description: "Gestión de contratos, expedientes y control de cuadrillas.",
   },
   {
-    name: "TypeScript",
-    icon: <SiTypescript />,
-    color: "text-blue-400",
-    borderColor: "hover:border-blue-400/50"
+    role: "Asesor de Ventas",
+    company: "Soporte de Marca S.A.",
+    period: "2013 - 2014",
+    description: "Asesoría en construcción y gestión de créditos.",
+  },
+];
+
+export const education = [
+  {
+    degree: "Ingeniería en Sistemas (5to Año)",
+    institution: "Universidad Mariano Gálvez",
+    period: "En curso",
   },
   {
-    name: "React",
-    icon: <FaReact />,
-    color: "text-cyan-400",
-    borderColor: "hover:border-cyan-400/50"
+    degree: "Perito Contador en Computación",
+    institution: "Colegio Miguel Ángel Asturias",
+    period: "2010 - 2012",
   },
-  {
-    name: "Tailwind",
-    icon: <SiTailwindcss />,
-    color: "text-sky-400",
-    borderColor: "hover:border-sky-400/50"
-  },
-  {
-    name: "Node.js",
-    icon: <FaNodeJs />,
-    color: "text-green-500",
-    borderColor: "hover:border-green-500/50"
-  },
-  {
-    name: "SQL Server",
-    icon: <FaDatabase />,
-    color: "text-red-400",
-    borderColor: "hover:border-red-400/50"
-  },
-  {
-    name: "MySQL",
-    icon: <SiMysql />,
-    color: "text-teal-400",
-    borderColor: "hover:border-teal-400/50"
-  }
 ];

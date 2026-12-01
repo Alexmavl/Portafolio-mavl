@@ -6,15 +6,13 @@ import About from "./components/About";
 import Projects from "./components/Projects";
 import Certifications from "./components/Certifications";
 import Contact from "./components/Contact";
-import './App.css';
 
 const App: React.FC = () => {
   return (
     <>
       {/* Efectos visuales */}
-      <div className="space-meteors"></div>
-      <div className="meteor-extra"></div>
-      <div className="star-particles"></div>
+      <div className="space-meteors" aria-hidden="true"></div>
+      <div className="star-particles" aria-hidden="true"></div>
 
       {/* Header separado del contenedor animado */}
       <Header />

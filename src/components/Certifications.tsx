@@ -2,13 +2,13 @@ import type { FC } from "react";
 import { motion } from "framer-motion";
 import CertificationCard from "./CertificationCard";
 import { certificaciones } from "../data";
+import SectionCard from "./SectionCard";
 
 const Certifications: FC = () => {
     return (
         <section id="certificaciones" className="py-12 sm:py-16 md:py-20 bg-transparent">
             <div className="max-w-7xl mx-auto px-4">
-                <motion.div
-                    className="bg-white/10 backdrop-blur-md rounded-3xl ring-1 ring-cyan-500/30 shadow-[0_0_40px_5px_rgba(99,102,241,0.2)] p-6 sm:p-8 md:p-10"
+                <SectionCard
                     initial={{ opacity: 0, y: 30 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: false, amount: 0.2 }}
@@ -49,7 +49,7 @@ const Certifications: FC = () => {
                     >
                         Haz clic en cualquier certificado para verlo en tamaño completo
                     </motion.p>
-                </motion.div>
+                </SectionCard>
             </div>
         </section>
     );

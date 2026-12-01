@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { FC } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { FaEnvelope, FaMapMarkerAlt, FaCheck } from "react-icons/fa";
-import { socialLinks } from "../data";
+import { contactEmail, socialLinks } from "../data";
+import SectionCard from "./SectionCard";
+
+const COPIED_FEEDBACK_MS = 2000;
 
 // Animaciones base
 const containerVariants = {
@@ -41,11 +44,22 @@ const socialVariants = {
 
 const Contact: FC = () => {
   const [copied, setCopied] = useState(false);
+  const resetTimerRef = useRef<number | undefined>(undefined);
 
-  const handleCopyEmail = () => {
-    navigator.clipboard.writeText("marvinv708@gmail.com");
+  useEffect(() => () => window.clearTimeout(resetTimerRef.current), []);
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(contactEmail);
+    } catch {
+      // Sin acceso al portapapeles (permiso denegado o contexto no seguro):
+      // se abre el cliente de correo como alternativa.
+      window.location.href = `mailto:${contactEmail}`;
+      return;
+    }
     setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    window.clearTimeout(resetTimerRef.current);
+    resetTimerRef.current = window.setTimeout(() => setCopied(false), COPIED_FEEDBACK_MS);
   };
 
   return (
@@ -57,10 +71,7 @@ const Contact: FC = () => {
         viewport={{ once: true, amount: 0.2 }}
         variants={containerVariants}
       >
-        <motion.div
-          className="bg-white/10 backdrop-blur-md rounded-3xl ring-1 ring-cyan-500/30 shadow-[0_0_40px_5px_rgba(99,102,241,0.2)] p-6 sm:p-8 md:p-10"
-          variants={itemVariants}
-        >
+        <SectionCard variants={itemVariants}>
           {/* HEADER */}
           <div className="text-center mb-6 sm:mb-8 md:mb-10">
             <motion.h2
@@ -84,48 +95,50 @@ const Contact: FC = () => {
             className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 mb-8 sm:mb-10"
             variants={itemVariants}
           >
-            <motion.div
+            <motion.button
+              type="button"
+              aria-label={`Copiar email ${contactEmail}`}
               className="flex items-center justify-center sm:justify-start gap-3 text-white/80 cursor-pointer relative group"
               whileHover={{ scale: 1.05 }}
               whileTap={{ scale: 0.95 }}
               transition={{ type: "spring", stiffness: 300 }}
               onClick={handleCopyEmail}
             >
-              <div className="flex items-center justify-center w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors duration-300">
+              <span className="flex items-center justify-center w-10 h-10 rounded-full bg-cyan-500/20 text-cyan-400 group-hover:bg-cyan-500 group-hover:text-white transition-colors duration-300">
                 <AnimatePresence mode="wait">
                   {copied ? (
-                    <motion.div
+                    <motion.span
                       key="check"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
                     >
                       <FaCheck className="text-sm" />
-                    </motion.div>
+                    </motion.span>
                   ) : (
-                    <motion.div
+                    <motion.span
                       key="envelope"
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       exit={{ scale: 0 }}
                     >
                       <FaEnvelope className="text-sm" />
-                    </motion.div>
+                    </motion.span>
                   )}
                 </AnimatePresence>
-              </div>
-              <div className="text-center sm:text-left">
-                <p className="text-xs text-white/60">Email</p>
-                <p className="text-sm font-medium group-hover:text-cyan-300 transition-colors">
-                  {copied ? "¡Copiado!" : "marvinv708@gmail.com"}
-                </p>
-              </div>
+              </span>
+              <span className="text-center sm:text-left">
+                <span className="block text-xs text-white/60">Email</span>
+                <span className="block text-sm font-medium group-hover:text-cyan-300 transition-colors" aria-live="polite">
+                  {copied ? "¡Copiado!" : contactEmail}
+                </span>
+              </span>
 
               {/* Tooltip */}
-              <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
+              <span className="absolute -top-8 left-1/2 -translate-x-1/2 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity pointer-events-none whitespace-nowrap">
                 Clic para copiar
-              </div>
-            </motion.div>
+              </span>
+            </motion.button>
 
             <motion.div
               className="flex items-center justify-center sm:justify-start gap-3 text-white/80"
@@ -152,7 +165,7 @@ const Contact: FC = () => {
             </motion.h3>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 sm:gap-6">
-              {socialLinks.map((social, index) => (
+              {socialLinks.map((social) => (
                 <motion.a
                   key={social.name}
                   href={social.url}
@@ -160,7 +173,6 @@ const Contact: FC = () => {
                   rel="noopener noreferrer"
                   className="group relative"
                   variants={socialVariants}
-                  custom={index}
                   whileHover={{
                     scale: 1.05,
                     y: -2
@@ -221,7 +233,7 @@ const Contact: FC = () => {
               ¡Estoy disponible para nuevos proyectos!
             </motion.div>
           </motion.div>
-        </motion.div>
+        </SectionCard>
       </motion.div>
     </section>
   );

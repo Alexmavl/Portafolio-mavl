@@ -4,33 +4,16 @@ import { FaDownload, FaBars, FaTimes } from "react-icons/fa";
 import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-scroll";
 import { navItems } from "../data";
+import { useHideOnScroll } from "../hooks/useHideOnScroll";
 
 const Header: FC = () => {
   const handleDownloadCV = () => {
     window.open("/Marvin_Vásquez_Actualizado_CV.pdf", "_blank", "noopener,noreferrer");
   };
 
-  // Estados
-  const [showHeader, setShowHeader] = useState(true);
-  const [lastScrollY, setLastScrollY] = useState(0);
+  const isHeaderHidden = useHideOnScroll();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("inicio");
-
-  // Control del scroll del header
-  useEffect(() => {
-    const handleScroll = () => {
-      const currentY = window.scrollY;
-      if (currentY > lastScrollY && currentY > 100) {
-        setShowHeader(false);
-      } else {
-        setShowHeader(true);
-      }
-      setLastScrollY(currentY);
-    };
-
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, [lastScrollY]);
 
   // Cerrar menú móvil cuando se hace clic en un link
   const handleLinkClick = () => {
@@ -85,9 +68,9 @@ const Header: FC = () => {
   return (
     <>
       <motion.header
-        className="bg-black/40 backdrop-blur-md text-white shadow-lg fixed top-0 inset-x-0 z-50 transition-transform duration-500"
-        animate={{ y: showHeader ? 0 : -100 }}
-        transition={{ type: "tween" as const }}
+        className="bg-black/40 backdrop-blur-md text-white shadow-lg fixed top-0 inset-x-0 z-50"
+        animate={{ y: isHeaderHidden ? -100 : 0 }}
+        transition={{ type: "tween", duration: 0.3, ease: "easeOut" }}
       >
         <nav aria-label="Navegación principal" className="max-w-7xl mx-auto px-4 py-3">
           <div className="flex items-center justify-between">
@@ -111,21 +94,21 @@ const Header: FC = () => {
 
             <ul className="hidden md:flex items-center gap-2 lg:gap-4 text-base font-medium bg-white/5 px-2 py-1.5 rounded-full border border-white/10">
               {navItems.map((item) => (
-                <li key={item.href} className="relative">
+                <li key={item.sectionId} className="relative">
                   <Link
-                    to={item.href.replace("#", "")}
-                    href={item.href}
+                    to={item.sectionId}
+                    href={`#${item.sectionId}`}
                     smooth={true}
                     duration={500}
                     spy={true}
                     offset={-80}
-                    onSetActive={() => setActiveSection(item.href.replace("#", ""))}
-                    className={`relative z-10 px-4 py-2 rounded-full cursor-pointer transition-colors duration-300 ${activeSection === item.href.replace("#", "") ? "text-white" : "text-white/70 hover:text-white"
+                    onSetActive={() => setActiveSection(item.sectionId)}
+                    className={`relative z-10 px-4 py-2 rounded-full cursor-pointer transition-colors duration-300 ${activeSection === item.sectionId ? "text-white" : "text-white/70 hover:text-white"
                       }`}
                   >
                     {item.label}
                   </Link>
-                  {activeSection === item.href.replace("#", "") && (
+                  {activeSection === item.sectionId && (
                     <motion.div
                       layoutId="activeTab"
                       className="absolute inset-0 bg-cyan-500/20 rounded-full border border-cyan-500/30"
@@ -151,7 +134,9 @@ const Header: FC = () => {
                 }}
                 whileTap={{ scale: 0.95 }}
                 transition={{ type: "spring" as const, stiffness: 300 }}
-                className="hidden sm:flex items-center gap-2 border border-cyan-400 text-cyan-300 px-4 py-2 rounded-xl font-semibold transition-all duration-300 hover:bg-slate-800 text-sm"
+                // Colores iniciales en hex/rgba: Framer Motion no anima los oklch de Tailwind 4.
+                style={{ borderColor: "#22d3ee", color: "#67e8f9", backgroundColor: "rgba(31, 41, 55, 0)" }}
+                className="hidden sm:flex items-center gap-2 border px-4 py-2 rounded-xl font-semibold text-sm"
               >
                 <FaDownload className="text-sm" />
                 <span className="hidden lg:inline">Descargar CV</span>
@@ -215,10 +200,10 @@ const Header: FC = () => {
               <nav id="menu-movil" aria-label="Navegación móvil" className="p-6">
                 <ul className="space-y-1">
                   {navItems.map((item) => (
-                    <motion.li key={item.href} variants={menuItemVariants}>
+                    <motion.li key={item.sectionId} variants={menuItemVariants}>
                       <Link
-                        to={item.href.replace("#", "")}
-                        href={item.href}
+                        to={item.sectionId}
+                        href={`#${item.sectionId}`}
                         smooth={true}
                         duration={500}
                         spy={true}

@@ -1,8 +1,8 @@
 import type { FC } from "react";
 import { motion } from "framer-motion";
 import { GitHubIcon, ExternalLinkIcon } from "./Icons";
-import { techIcons } from "../techIcons";
-import type { Project } from "../data.tsx";
+import TechIcon from "./TechIcon";
+import { projectTagTech, type Project } from "../data";
 
 interface ProjectCardProps {
   proyecto: Project;
@@ -45,17 +45,20 @@ const ProjectCard: FC<ProjectCardProps> = ({ proyecto }) => {
             {proyecto.descripcion}
           </p>
           <div className="flex flex-wrap gap-2 mb-3">
-            {proyecto.tecnologias.map((tech) => (
-              <span
-                key={`${proyecto.id}-tech-${tech}`}
-                className="flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white text-xs rounded-full border border-white/20 transition-colors duration-300"
-              >
-                {techIcons[tech] && (
-                  <span className="text-sm">{techIcons[tech]}</span>
-                )}
-                {tech}
-              </span>
-            ))}
+            {proyecto.tecnologias.map((tech) => {
+              const techId = projectTagTech[tech];
+              return (
+                <span
+                  key={`${proyecto.id}-tech-${tech}`}
+                  className="flex items-center gap-1.5 px-2.5 py-1 bg-white/10 hover:bg-white/20 text-white text-xs rounded-full border border-white/20 transition-colors duration-300"
+                >
+                  {techId && (
+                    <span className="text-sm"><TechIcon id={techId} /></span>
+                  )}
+                  {tech}
+                </span>
+              );
+            })}
           </div>
         </div>
         <div className="flex flex-col sm:flex-row gap-2 sm:gap-3 mt-auto pt-3">

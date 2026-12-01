@@ -33,7 +33,7 @@
   }
 }
 
-/* ANIMACIONES OPTIMIZADAS - SOLO DESKTOP */
+/* ANIMACIONES DEL FONDO */
 @keyframes backgroundShift {
   0% {
     background-position: 0% 50%;
@@ -89,7 +89,7 @@
   }
 }
 
-/* BODY CON EFECTOS OPTIMIZADOS */
+/* BODY */
 body {
   background: linear-gradient(-45deg, #0b0b0b, #01223d, #000925, #011764);
   background-size: 400% 400%;
@@ -102,14 +102,14 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
-/* BACKGROUND ANIMATION SOLO EN DESKTOP */
+/* Fondo animado solo en desktop */
 @media (min-width: 768px) {
   body {
     animation: backgroundShift 25s ease infinite;
   }
 }
 
-/* BACKGROUND ESTÁTICO EN MÓVIL */
+/* Fondo estático en móvil */
 @media (max-width: 767px) {
   body {
     background: linear-gradient(-45deg, #0b0b0b, #01223d, #000925, #011764);
@@ -119,7 +119,7 @@ body {
   }
 }
 
-/* ESTRELLAS SIMPLIFICADAS PARA MÓVIL */
+/* ESTRELLAS (versión simplificada para móvil) */
 body::before {
   content: '';
   position: fixed;
@@ -139,7 +139,7 @@ body::before {
   opacity: 0.8;
 }
 
-/* ANIMACIÓN DE ESTRELLAS SOLO EN DESKTOP */
+/* Estrellas animadas solo en desktop */
 @media (min-width: 768px) {
   body::before {
     background-image:
@@ -153,13 +153,13 @@ body::before {
       radial-gradient(circle at 10% 40%, #67e8f9 0%, #67e8f9 1px, transparent 2px),
       radial-gradient(circle at 45% 30%, rgba(255, 255, 255, 0.8) 0%, rgba(255, 255, 255, 0.8) 0.5px, transparent 1px),
       radial-gradient(circle at 70% 45%, rgba(103, 232, 249, 0.8) 0%, rgba(103, 232, 249, 0.8) 0.5px, transparent 1px);
-    
+
     background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%, 100% 100%;
     animation: twinkle 4s ease-in-out infinite alternate;
   }
 }
 
-/* NEBULOSA ESTÁTICA EN MÓVIL */
+/* NEBULOSA (estática en móvil) */
 body::after {
   content: '';
   position: fixed;
@@ -176,7 +176,7 @@ body::after {
   opacity: 0.6;
 }
 
-/* NEBULOSA ANIMADA SOLO EN DESKTOP */
+/* Nebulosa animada solo en desktop */
 @media (min-width: 768px) {
   body::after {
     background-image:
@@ -265,237 +265,36 @@ body::after {
   }
 }
 
-/* ANIMACIONES ESPACIALES OPTIMIZADAS */
-@keyframes spaceFloat {
-  0%, 100% {
-    transform: translateY(0px);
-  }
-  50% {
-    transform: translateY(-8px);
-  }
-}
-
-@keyframes cosmicPulse {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(103, 232, 249, 0.3), 0 0 30px rgba(103, 232, 249, 0.15);
-  }
-  50% {
-    box-shadow: 0 0 25px rgba(103, 232, 249, 0.5), 0 0 50px rgba(103, 232, 249, 0.3);
-  }
-}
-
-@keyframes orbitParticles {
-  0% {
-    transform: rotate(0deg) translateX(120px) rotate(0deg);
-  }
-  100% {
-    transform: rotate(360deg) translateX(120px) rotate(-360deg);
-  }
-}
-
-@keyframes shimmer {
-  0% {
-    background-position: -200% center;
-  }
-  100% {
-    background-position: 200% center;
-  }
-}
-
-/* ESTILOS DE COMPONENTES OPTIMIZADOS */
-.space-glassmorphism {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(103, 232, 249, 0.04) 25%, rgba(95, 39, 205, 0.04) 50%, rgba(255, 255, 255, 0.08) 100%);
-  border: 1px solid rgba(103, 232, 249, 0.2);
-  box-shadow: 0 4px 16px rgba(103, 232, 249, 0.1);
-}
-
-/* GLASSMORPHISM MEJORADO PARA DESKTOP */
-@media (min-width: 768px) {
-  .space-glassmorphism {
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(103, 232, 249, 0.05) 25%, rgba(95, 39, 205, 0.05) 50%, rgba(255, 255, 255, 0.1) 100%);
-    border: 1px solid rgba(103, 232, 249, 0.3);
-    box-shadow: 0 8px 32px rgba(103, 232, 249, 0.15), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  }
-}
-
-.cosmic-border {
-  position: relative;
-  border: 2px solid rgba(103, 232, 249, 0.4);
-  border-radius: 8px;
-}
-
-/* COSMIC BORDER MEJORADO PARA DESKTOP */
-@media (min-width: 768px) {
-  .cosmic-border {
-    border: 3px solid transparent;
-    background: linear-gradient(45deg, #67e8f9, #5f27cd, #67e8f9) border-box;
-    -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    -webkit-mask-composite: subtract;
-    mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
-    mask-composite: subtract;
-  }
-}
-
-/* ANIMACIONES DE PERFIL SIMPLIFICADAS EN MÓVIL */
-.profile-aura {
-  transition: transform 0.3s ease;
-}
-
-.profile-aura:hover {
-  transform: translateY(-2px);
-}
-
-/* ANIMACIONES COMPLETAS SOLO EN DESKTOP */
-@media (min-width: 768px) {
-  .profile-aura {
-    animation: spaceFloat 4s ease-in-out infinite, cosmicPulse 3s ease-in-out infinite;
-  }
-}
-
-/* PARTÍCULAS ORBITALES - SOLO DESKTOP */
-@media (min-width: 768px) {
-  .orbit-container {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 240px;
-    height: 240px;
-    pointer-events: none;
-  }
-
-  .particle {
-    position: absolute;
-    width: 3px;
-    height: 3px;
-    background: #67e8f9;
-    border-radius: 50%;
-    box-shadow: 0 0 4px #67e8f9;
-  }
-
-  .particle:nth-child(1) {
-    animation: orbitParticles 10s linear infinite;
-  }
-
-  .particle:nth-child(2) {
-    animation: orbitParticles 15s linear infinite reverse;
-    animation-delay: -5s;
-  }
-
-  .particle:nth-child(3) {
-    animation: orbitParticles 12s linear infinite;
-    animation-delay: -3s;
-  }
-}
-
-/* TEXTO SHIMMER SIMPLIFICADO EN MÓVIL */
-.shimmer-text {
-  background: linear-gradient(90deg, #ffffff 0%, #67e8f9 50%, #ffffff 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-/* SHIMMER ANIMADO SOLO EN DESKTOP */
-@media (min-width: 768px) {
-  .shimmer-text {
-    background: linear-gradient(90deg, #ffffff 0%, #67e8f9 25%, #ffffff 50%, #67e8f9 75%, #ffffff 100%);
-    background-size: 200% auto;
-    animation: shimmer 4s ease-in-out infinite;
-  }
-}
-
-/* ICONOS SOCIALES OPTIMIZADOS */
-.social-icon-space {
-  position: relative;
-  overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.social-icon-space:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgba(103, 232, 249, 0.3);
-}
-
-/* EFECTOS AVANZADOS SOLO EN DESKTOP */
-@media (min-width: 768px) {
-  .social-icon-space::before {
-    content: '';
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(103, 232, 249, 0.2) 0%, transparent 70%);
-    transform: scale(0);
-    transition: transform 0.3s ease;
-  }
-
-  .social-icon-space:hover::before {
-    transform: scale(1);
-  }
-}
-
-/* OPTIMIZACIÓN DE IMÁGENES */
-img {
-  position: relative !important;
-  z-index: 9999 !important;
-  display: block !important;
-  opacity: 1 !important;
-  max-width: 100%;
-  height: auto;
-  image-rendering: -webkit-optimize-contrast;
-  backface-visibility: hidden;
-  transform: translateZ(0);
-}
-
-/* SCROLL OPTIMIZADO */
+/* SCROLL */
 html {
   scroll-behavior: smooth;
 }
 
-/* SCROLL SNAP SOLO EN DESKTOP */
+/* Scroll snap solo en desktop */
 @media (min-width: 1024px) {
   html {
     scroll-snap-type: y mandatory;
   }
-  
+
   section {
     scroll-snap-align: start;
   }
 }
 
-/* OPTIMIZACIONES CRÍTICAS PARA MÓVIL */
+/* MÓVIL: desactivar el blur, que es costoso en GPUs modestas */
 @media (max-width: 767px) {
-  /* Forzar GPU acceleration solo donde es necesario */
-  .space-glassmorphism,
-  .profile-aura,
-  .social-icon-space {
-    transform: translateZ(0);
-    backface-visibility: hidden;
-    perspective: 1000px;
-  }
-  
-  /* Desactivar blur effects pesados */
   .backdrop-blur-md {
     backdrop-filter: none;
     background: rgba(0, 0, 0, 0.3);
   }
-  
-  /* Reducir complejidad de gradientes */
-  .space-glassmorphism {
-    background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(103, 232, 249, 0.15);
-  }
 }
 
-/* OPTIMIZACIÓN PARA PANTALLAS MUY PEQUEÑAS */
+/* PANTALLAS MUY PEQUEÑAS: fondo aún más simple */
 @media (max-width: 480px) {
   #root {
     padding: 0.25rem;
   }
-  
-  /* Simplificar aún más el fondo */
+
   body::before {
     opacity: 0.4;
     background-image:
@@ -503,7 +302,7 @@ html {
       radial-gradient(circle at 75% 75%, #67e8f9 0%, #67e8f9 1px, transparent 2px);
     background-size: 100% 100%, 100% 100%;
   }
-  
+
   body::after {
     opacity: 0.3;
     background-image:
@@ -517,23 +316,8 @@ html {
     animation: none !important;
     transition: opacity 0.3s ease, transform 0.3s ease !important;
   }
-  
+
   body {
     background-position: center !important;
-  }
-}
-
-/* OPTIMIZACIÓN PARA DISPOSITIVOS DE BAJA POTENCIA */
-@media (max-device-width: 768px) and (orientation: portrait) {
-  /* Forzar renderizado optimizado */
-  * {
-    -webkit-transform-style: preserve-3d;
-    transform-style: preserve-3d;
-  }
-  
-  /* Optimizar compositing layers */
-  body::before,
-  body::after {
-    will-change: auto;
   }
 }
