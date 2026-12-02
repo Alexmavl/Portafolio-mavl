@@ -1,0 +1,106 @@
+---
+import { Font } from "astro:assets";
+import "lenis/dist/lenis.css";
+import "../styles/global.css";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { perfil, redes, stackPorArea } from "../data/perfil";
+
+interface Props {
+  titulo: string;
+  descripcion: string;
+  // En la portada los enlaces del menú son "#seccion"; en el resto, "/#seccion".
+  esInicio?: boolean;
+  // Páginas que no deben aparecer en buscadores (p. ej. el 404).
+  noindex?: boolean;
+}
+
+const { titulo, descripcion, esInicio = false, noindex = false } = Astro.props;
+const sitio = Astro.site ?? new URL(Astro.url.origin);
+const canonical = new URL(Astro.url.pathname, sitio);
+const imagenCompartir = new URL("/og-image.jpg", sitio);
+
+// Datos estructurados para buscadores.
+const personaJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: perfil.nombre,
+  jobTitle: perfil.rol,
+  url: sitio.href,
+  image: imagenCompartir.href,
+  worksFor: { "@type": "Organization", name: perfil.empresa },
+  address: { "@type": "PostalAddress", addressCountry: "GT" },
+  alumniOf: { "@type": "CollegeOrUniversity", name: perfil.universidad },
+  knowsAbout: Object.values(stackPorArea).flat(),
+  sameAs: [redes.linkedin.url, redes.github.url],
+};
+// "<" escapado: el JSON nunca puede cerrar la etiqueta <script> antes de tiempo.
+const jsonLdSeguro = JSON.stringify(personaJsonLd).replace(/</g, "\\u003c");
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Marca que hay JavaScript antes del primer pintado: solo entonces se ocultan
+         los elementos que se revelan con animación (sin JS, todo se ve). -->
+    <script is:inline>document.documentElement.classList.add("js")</script>
+    <title>{titulo}</title>
+    <meta name="description" content={descripcion} />
+    <meta name="author" content={perfil.nombre} />
+    <meta name="theme-color" content="#0f1115" />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <!-- Ícono "</>" del sitio: SVG para navegadores modernos, PNG de respaldo y versión para iOS -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <meta property="og:type" content="profile" />
+    <meta property="og:locale" content="es_GT" />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:site_name" content={perfil.nombreCorto} />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descripcion} />
+    <meta property="og:image" content={imagenCompartir} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${perfil.nombre}, ${perfil.rol}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descripcion} />
+    <meta name="twitter:image" content={imagenCompartir} />
+
+    <!-- Solo se precargan los dos archivos que usa la primera pantalla -->
+    <Font cssVariable="--font-display" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-body" preload={[{ weight: 400 }]} />
+    <Font cssVariable="--font-mono" />
+
+    <script is:inline type="application/ld+json" set:html={jsonLdSeguro} />
+  </head>
+  <body>
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <Nav esInicio={esInicio} />
+    <main id="contenido">
+      <slot />
+    </main>
+    <Footer />
+    <script>
+      import "../scripts/main";
+    </script>
+  </body>
+</html>
+
+<style>
+  .scroll-progress {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 2px;
+    z-index: 60;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform-origin: left;
+    transform: scaleX(var(--sp, 0));
+  }
+</style>

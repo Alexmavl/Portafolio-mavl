@@ -1,0 +1,147 @@
+/* ===================== Tokens ===================== */
+:root {
+  --bg: #0f1115;
+  --bg-2: #13161c;
+  --surface: #171a21;
+  --border: #262b36;
+  --border-2: #343a46;
+  --text: #e8eaee;
+  --muted: #9aa1ad;
+  --faint: #7f8693; /* mínimo que pasa WCAG AA (4.5:1) sobre fondo, tarjeta y bg-2 */
+  /* Acento: azul eléctrico (tono 211°). Un azul más claro o más cercano a 230° se lee como lavanda/morado.
+     --accent-rgb alimenta todos los brillos y halos: cambiar el color es cambiar estas dos líneas. */
+  --accent: #3d9bff;
+  --accent-rgb: 61 155 255;
+  --accent-hover: #66b1ff;
+  --on-accent: #0f1115;
+  --accent-2: #5ad1b8;
+  --code-key: var(--accent);
+  --code-type: #5ad1b8;
+  --code-str: #e3b866;
+
+  --r-sm: 6px;
+  --r-md: 10px;
+  --r-lg: 14px;
+
+  --wrap: 1200px;
+  --gutter: clamp(16px, 4vw, 40px);
+  --nav-h: 68px;
+  --scroll-margen: 12px; /* aire extra bajo el header al saltar a una sección */
+
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+
+  /* Las variables --font-* las define <Font> en Base.astro (incluyen los respaldos) */
+  --display: var(--font-display);
+  --body: var(--font-body);
+  --mono: var(--font-mono);
+
+  color-scheme: dark;
+}
+
+@property --angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Transiciones nativas entre páginas (Chrome, Edge y Safari) */
+@view-transition { navigation: auto; }
+
+/* ===================== Base ===================== */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-padding-top: calc(var(--nav-h) + var(--scroll-margen)); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+/* Con Lenis activo, el scroll suave lo controla Lenis */
+html.lenis { scroll-behavior: auto; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--body); -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+/* El contorno sigue el radio de cada elemento (píldoras, tarjetas, botones) */
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 var(--gutter); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.skip { position: absolute; left: 16px; top: -48px; z-index: 100; background: var(--accent); color: var(--on-accent); padding: 10px 14px; border-radius: var(--r-sm); }
+.skip:focus { top: 12px; }
+.accent { color: var(--accent); }
+
+/* ===================== Secciones ===================== */
+.section { padding: clamp(64px, 8vw, 96px) 0; }
+.eyebrow { font: 400 13px var(--mono); color: var(--accent); margin: 0 0 12px; }
+h1, h2, h3, h4 { text-wrap: balance; }
+.h2 { font: 400 clamp(32px, 4vw, 44px)/1.1 var(--display); letter-spacing: -.03em; margin: 0 0 16px; }
+.section-lead { color: var(--muted); max-width: 56ch; margin: 0 0 40px; }
+.section-head { display: flex; justify-content: space-between; align-items: end; gap: 24px; flex-wrap: wrap; }
+.section-head .link { display: inline-flex; align-items: center; min-height: 44px; }
+.grid-proyectos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.volver { display: inline-flex; align-items: center; min-height: 44px; color: var(--muted); font-size: 15px; margin-bottom: 16px; transition: color .2s, transform .25s var(--ease-out); }
+.volver:hover { color: var(--text); transform: translateX(-3px); }
+@media (max-width: 960px) { .grid-proyectos { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 720px) { .grid-proyectos { grid-template-columns: 1fr; } }
+
+/* ===================== Botones y enlaces ===================== */
+.btn { white-space: nowrap; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-sm); font: 500 15px var(--body); cursor: pointer; border: 1px solid transparent; background: none; color: inherit; transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px) scale(.98); }
+.btn-primary { background: var(--accent); color: var(--on-accent); overflow: hidden; }
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-primary::after { content: ""; position: absolute; inset: 0; background: linear-gradient(110deg, transparent 30%, rgba(255,255,255,.45) 50%, transparent 70%); transform: translateX(-120%); }
+.btn-primary:hover::after { transform: translateX(120%); transition: transform .8s var(--ease-out); }
+.btn-line { border-color: var(--border-2); color: var(--text); }
+.btn-line:hover { border-color: var(--accent); }
+.magnetic { transition: transform .35s var(--ease-out); }
+.link { position: relative; color: var(--accent); font-weight: 500; }
+.link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease-out); }
+.link:hover::after, a:hover .link::after { transform: scaleX(1); }
+.arrow { display: inline-block; transition: transform .3s var(--ease-out); }
+a:hover .arrow, .link:hover .arrow, button:hover .arrow { transform: translateX(4px); }
+.icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--border-2); background: transparent; color: var(--text); cursor: pointer; font-size: 18px; transition: border-color .2s; }
+.icon-btn:hover { border-color: var(--accent); }
+/* Íconos de los botones (Icono.astro): nunca se encogen y se alinean con el texto */
+.icono { flex: none; display: block; }
+.btn .icono { transition: transform .3s var(--ease-out); }
+.btn:hover .icono { transform: scale(1.12); }
+
+/* Etiquetas de tecnología */
+.tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
+.tags li { font: 400 12px var(--mono); color: var(--muted); border: 1px solid var(--border); border-radius: 999px; padding: 3px 10px; transition: border-color .3s, color .3s; }
+.badge-private { display: inline-flex; align-items: center; gap: 6px; font: 400 12px var(--mono); color: var(--muted); border: 1px dashed var(--border-2); border-radius: 999px; padding: 3px 10px; }
+
+/* ===================== Animaciones compartidas ===================== */
+@keyframes enter { to { opacity: 1; transform: none; } }
+@keyframes subir { to { transform: none; } }
+@keyframes ping { 70%, 100% { box-shadow: 0 0 0 8px rgba(90,209,184,0); } }
+
+/* Entrada al cargar la página (solo CSS: funciona aunque JavaScript falle) */
+[data-enter] { opacity: 0; transform: translateY(14px); animation: enter .8s var(--ease-out) forwards; animation-delay: var(--d, 0s); }
+
+/* Las palabras de los títulos (Palabras.astro) van cada una en su máscara */
+.split .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .08em; margin-bottom: -.08em; }
+.split .w > span { display: inline-block; }
+
+/* Lo que se revela al hacer scroll solo empieza oculto si hay JavaScript (clase .js en <html>).
+   Sin JavaScript, todo el contenido se ve desde el inicio. */
+.js [data-reveal] { opacity: 0; transform: translateY(16px); transition: opacity .7s var(--ease-out), transform .7s var(--ease-out); transition-delay: var(--d, 0s); }
+.js [data-reveal].is-in { opacity: 1; transform: none; }
+.js .split .w > span { transform: translateY(105%); transition: transform .9s var(--ease-out); transition-delay: calc(var(--i) * 45ms); }
+.js .split.is-in .w > span { transform: none; }
+/* Los títulos de la primera pantalla suben al cargar, sin esperar a JavaScript */
+.js .split[data-al-cargar] .w > span { animation: subir .9s var(--ease-out) forwards; animation-delay: calc(var(--i) * 45ms + .1s); }
+
+/* Halo que sigue al puntero dentro de tarjetas (scripts/puntero.ts) */
+.glow { position: relative; isolation: isolate; }
+.glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .13), transparent 45%); opacity: 0; transition: opacity .3s; z-index: -1; pointer-events: none; }
+.glow::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .7), transparent 50%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.glow:hover::before, .glow:hover::after { opacity: 1; }
+
+/* Íconos oscuros sobre fondo grafito */
+img.inv { filter: invert(1) brightness(1.5); }
+
+/* ===================== Movimiento reducido: todo visible y quieto ===================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0s !important;
+  }
+  [data-enter], .js [data-reveal] { opacity: 1; transform: none; }
+  .js .split .w > span { transform: none; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
+}

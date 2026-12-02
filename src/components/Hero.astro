@@ -1,0 +1,71 @@
+---
+import CodeWindow from "./CodeWindow.astro";
+import ProfileCard from "./ProfileCard.astro";
+import Palabras from "./Palabras.astro";
+import Icono from "./Icono.astro";
+import { perfil } from "../data/perfil";
+---
+
+<section class="hero" id="inicio" data-spotlight>
+  <div class="hero-orb" aria-hidden="true"></div>
+  <div class="hero-bg" data-spotlight-capa aria-hidden="true"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <span class="status" data-enter><i></i>{perfil.rol} en el {perfil.empresa}</span>
+      <h1 class="split" data-split data-al-cargar><Palabras texto="Del modelo de datos a la interfaz, en .NET y React" resaltar={[".NET", "React"]} /></h1>
+      <p class="lead" data-enter style="--d:.5s">Construyo sistemas de gestión con .NET y Node.js (Express, NestJS) en el backend, SQL Server y PostgreSQL en los datos y React en la interfaz.</p>
+      <div class="hero-actions" data-enter style="--d:.62s">
+        <a class="btn btn-primary magnetic" href="#proyectos"><Icono nombre="proyectos" />Ver proyectos <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="btn btn-line magnetic" href="#contacto"><Icono nombre="correo" />Escribirme</a>
+      </div>
+      <dl class="hero-facts" data-enter style="--d:.74s">
+        <div><dt>{perfil.empresa}</dt><dd>{perfil.rol}</dd></div>
+        <div><dt>{perfil.carrera}</dt><dd>{perfil.estadoEstudios} · {perfil.universidadSigla}</dd></div>
+        <div><dt>{perfil.pais}</dt><dd>{perfil.ciudad}</dd></div>
+      </dl>
+    </div>
+
+    <div class="app-wrap" data-enter data-tilt>
+      <ProfileCard />
+      <CodeWindow />
+    </div>
+  </div>
+  <span class="scroll-cue" aria-hidden="true"></span>
+</section>
+
+<style>
+  .hero { position: relative; isolation: isolate; min-height: 100svh; display: flex; align-items: center; padding: 108px 0 64px; overflow: hidden; }
+  .hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; background-image: radial-gradient(rgba(255,255,255,.09) 1px, transparent 1px); background-size: 26px 26px; -webkit-mask-image: radial-gradient(520px circle at var(--hx, 70%) var(--hy, 40%), #000 0%, transparent 70%); mask-image: radial-gradient(520px circle at var(--hx, 70%) var(--hy, 40%), #000 0%, transparent 70%); }
+  .hero-orb { position: absolute; z-index: -2; width: 620px; height: 620px; right: -120px; top: 4%; border-radius: 50%; background: radial-gradient(circle, rgb(var(--accent-rgb) / .16), transparent 65%); filter: blur(20px); animation: drift 14s ease-in-out infinite alternate; pointer-events: none; }
+  @keyframes drift { to { transform: translate(-80px, 60px) scale(1.1); } }
+  .hero-grid { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 5vw, 64px); align-items: center; }
+  /* Sin esto, las líneas largas del código ensanchan la columna más allá de la pantalla */
+  .hero-grid > * { min-width: 0; }
+  h1 { font: 400 clamp(40px, 5.4vw, 64px)/1.03 var(--display); letter-spacing: -.035em; margin: 0 0 20px; }
+  .lead { color: var(--muted); font-size: 18px; max-width: 42ch; margin: 0 0 32px; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+  .hero-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 28px; margin: 40px 0 0; padding-top: 20px; border-top: 1px solid var(--border); font-size: 14px; color: var(--muted); }
+  .hero-facts dt { color: var(--text); font: 500 15px var(--display); }
+  .hero-facts dd { margin: 0; }
+  .status { display: inline-flex; align-items: center; gap: 8px; font: 400 12px var(--mono); color: var(--accent-2); border: 1px solid rgba(90,209,184,.3); background: rgba(90,209,184,.07); border-radius: 999px; padding: 4px 12px; margin-bottom: 18px; }
+  .status i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); animation: ping 2.2s ease-out infinite; }
+
+  /* Borde de luz que gira alrededor del editor; dos animaciones en una sola declaración */
+  .app-wrap { position: relative; margin-top: 176px; border-radius: calc(var(--r-lg) + 1px); padding: 1px; background: conic-gradient(from var(--angle), transparent 0 70%, rgb(var(--accent-rgb) / .9) 82%, rgba(90,209,184,.9) 90%, transparent 100%); }
+  .app-wrap[data-enter] { animation: enter .8s var(--ease-out) .5s forwards, spin 6s linear infinite; }
+  @keyframes spin { to { --angle: 360deg; } }
+
+  .scroll-cue { position: absolute; left: 50%; bottom: 24px; translate: -50% 0; width: 22px; height: 36px; border: 1.5px solid var(--border-2); border-radius: 12px; opacity: 0; animation: enter .6s var(--ease-out) 2s forwards; }
+  .scroll-cue::after { content: ""; position: absolute; left: 50%; top: 7px; width: 3px; height: 7px; margin-left: -1.5px; border-radius: 2px; background: var(--muted); animation: wheel 1.8s ease-in-out infinite; }
+  @keyframes wheel { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(10px); } }
+
+  @media (max-width: 960px) { .hero-grid { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) {
+    .hero-actions .btn { flex: 1; }
+    /* En el teléfono el ícono basta: la flecha haría que el botón no quepa */
+    .hero-actions .arrow { display: none; }
+    .hero-facts { grid-template-columns: 1fr 1fr; gap: 16px 24px; }
+    .app-wrap { margin-top: 160px; }
+    .scroll-cue { display: none; }
+  }
+</style>

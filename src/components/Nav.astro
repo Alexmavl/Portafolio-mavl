@@ -1,0 +1,66 @@
+---
+import { Image } from "astro:assets";
+import Icono from "./Icono.astro";
+import { perfil } from "../data/perfil";
+
+interface Props {
+  esInicio: boolean;
+}
+
+const { esInicio } = Astro.props;
+const prefijo = esInicio ? "" : "/";
+const secciones = [
+  { id: "proyectos", etiqueta: "Proyectos" },
+  { id: "experiencia", etiqueta: "Experiencia" },
+  { id: "stack", etiqueta: "Stack" },
+  { id: "certificaciones", etiqueta: "Certificaciones" },
+  { id: "contacto", etiqueta: "Contacto" },
+];
+---
+
+<header class="nav" id="nav">
+  <nav class="wrap" aria-label="Navegación principal">
+    <a class="brand" href={esInicio ? "#inicio" : "/"}>
+      <Image src={perfil.foto} alt="" width={64} height={64} class="brand-foto" />
+      {perfil.nombreCorto}
+    </a>
+    <div class="nav-centro">
+      <ul class="nav-links" id="menu">
+        {secciones.map((s) => <li><a href={`${prefijo}#${s.id}`}>{s.etiqueta}</a></li>)}
+      </ul>
+      <span class="nav-pill" id="navPill" aria-hidden="true"></span>
+    </div>
+    <!-- Sin precarga: el PDF solo se descarga si se hace clic -->
+    <a class="btn btn-line cv" href={perfil.cv} download data-astro-prefetch="false" aria-label="Descargar CV en PDF"><Icono nombre="descargar" />Descargar CV</a>
+    <!-- El ícono cambia de ☰ a ✕ según aria-expanded (solo CSS) -->
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><Icono nombre="menu" tamano={22} class="i-abrir" /><Icono nombre="cerrar" tamano={22} class="i-cerrar" /></button>
+  </nav>
+</header>
+
+<style>
+  .nav { position: fixed; inset: 0 0 auto; z-index: 50; background: rgba(15, 17, 21, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); transition: transform .35s var(--ease-out); }
+  .nav:global(.is-hidden) { transform: translateY(-100%); }
+  .wrap { display: flex; align-items: center; justify-content: space-between; height: var(--nav-h); }
+  .brand { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 16px var(--display); }
+  .brand :global(.brand-foto) { width: 32px; height: 32px; border-radius: 50%; object-fit: cover; object-position: 50% 15%; border: 1px solid var(--border-2); transition: transform .5s var(--ease-out); }
+  .brand:hover :global(.brand-foto) { transform: rotate(-12deg) scale(1.08); }
+  .nav-centro { position: relative; }
+  .nav-links { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
+  .nav-links a { position: relative; z-index: 1; display: inline-block; padding: 8px 12px; border-radius: var(--r-sm); color: var(--muted); font-size: 14px; transition: color .2s; }
+  .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); }
+  .nav-pill { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--border); opacity: 0; transition: transform .45s var(--ease-out), width .45s var(--ease-out), opacity .2s; pointer-events: none; }
+  .menu-btn { display: none; }
+  .menu-btn :global(.i-cerrar), .menu-btn[aria-expanded="true"] :global(.i-abrir) { display: none; }
+  .menu-btn[aria-expanded="true"] :global(.i-cerrar) { display: block; }
+
+  @media (max-width: 720px) {
+    /* En móvil el menú se posiciona respecto al header completo, no a este contenedor */
+    .nav-centro { position: static; }
+    .nav-links { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px var(--gutter) 20px; }
+    .nav-links:global(.is-open) { display: flex; animation: enter .35s var(--ease-out); }
+    .nav-links a { padding: 12px; font-size: 16px; }
+    .nav-pill { display: none; }
+    .menu-btn { display: grid; }
+    .cv { display: none; }
+  }
+</style>

@@ -1,0 +1,34 @@
+---
+import Base from "../layouts/Base.astro";
+import Palabras from "../components/Palabras.astro";
+import Icono from "../components/Icono.astro";
+import { perfil } from "../data/perfil";
+---
+
+<Base titulo={`Página no encontrada | ${perfil.nombreCorto}`} descripcion="La página que buscas no existe o cambió de dirección." noindex>
+  <section class="section error">
+    <div class="wrap">
+      <!-- La ruta se completa en el navegador: en el build solo se conoce "/404" -->
+      <p class="eyebrow" data-enter>$ cd <span data-ruta>ruta-desconocida</span></p>
+      <h1 class="split" data-split data-al-cargar><Palabras texto="404: esta ruta no existe" /></h1>
+      <p class="codigo" data-enter style="--d:.3s"><span class="err">Error:</span> la página que buscas no existe o cambió de dirección.</p>
+      <div class="acciones" data-enter style="--d:.45s">
+        <a class="btn btn-primary magnetic" href="/"><Icono nombre="inicio" />Ir al inicio</a>
+        <a class="btn btn-line magnetic" href="/proyectos/"><Icono nombre="proyectos" />Ver proyectos</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const ruta = document.querySelector("[data-ruta]");
+  if (ruta) ruta.textContent = window.location.pathname;
+</script>
+
+<style>
+  .error { min-height: 80svh; display: flex; align-items: center; padding-top: calc(var(--nav-h) + 40px); }
+  h1 { font: 400 clamp(40px, 7vw, 80px)/1.02 var(--display); letter-spacing: -.035em; margin: 0 0 20px; }
+  .codigo { font: 400 15px var(--mono); color: var(--muted); margin: 0 0 32px; }
+  .err { color: #ff7a7a; }
+  .acciones { display: flex; gap: 12px; flex-wrap: wrap; }
+</style>

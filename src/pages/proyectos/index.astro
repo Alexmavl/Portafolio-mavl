@@ -1,0 +1,29 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProyectoCard from "../../components/ProyectoCard.astro";
+import Palabras from "../../components/Palabras.astro";
+import { obtenerProyectos } from "../../lib/proyectos";
+import { perfil } from "../../data/perfil";
+
+const proyectos = await obtenerProyectos();
+const COLUMNAS = 3;
+---
+
+<Base titulo={`Proyectos | ${perfil.nombreCorto}`} descripcion={`Los ${proyectos.length} proyectos de ${perfil.nombreCorto}: sistemas de gestión, APIs y sitios web con .NET, Node.js y React.`}>
+  <section class="section cabecera">
+    <div class="wrap">
+      <a class="volver" href="/#proyectos" data-enter>← Volver al inicio</a>
+      <p class="eyebrow" data-enter style="--d:.05s">proyectos · {proyectos.length}</p>
+      <h1 class="split" data-split data-al-cargar><Palabras texto="Todo lo que he construido" /></h1>
+      <p class="section-lead" data-enter style="--d:.3s">Cada proyecto tiene su caso de estudio: el problema, lo que construí y las decisiones técnicas.</p>
+      <div class="grid-proyectos">
+        {proyectos.map((p, i) => <ProyectoCard proyecto={p} nivel={2} retraso={(i % COLUMNAS) * 0.12} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .cabecera { padding-top: calc(var(--nav-h) + 56px); }
+  h1 { font: 400 clamp(40px, 6vw, 64px)/1.05 var(--display); letter-spacing: -.035em; margin: 0 0 16px; }
+</style>
