@@ -6,6 +6,8 @@ import { perfil, redes } from "../data/perfil";
 
 <section class="section contact" id="contacto">
   <div class="wrap">
+    <!-- Lugar donde aterriza la foto viajera; solo ocupa espacio si el efecto está activo -->
+    <div class="aterrizaje" data-viaje-destino aria-hidden="true"></div>
     <p class="eyebrow" data-reveal>05 · contacto</p>
     <h2 class="h2 split" data-split><Palabras texto="¿Tienes un sistema por construir?" /></h2>
     <p class="section-lead" data-reveal>Escríbeme y te respondo. El clic copia mi correo.</p>
@@ -55,6 +57,9 @@ import { perfil, redes } from "../data/perfil";
   .contact { position: relative; isolation: isolate; text-align: center; overflow: hidden; }
   .contact::before { content: ""; position: absolute; left: 50%; top: 50%; width: 900px; height: 900px; translate: -50% -50%; background: radial-gradient(circle, rgb(var(--accent-rgb) / .12), transparent 60%); z-index: -1; animation: breathe 7s ease-in-out infinite; }
   @keyframes breathe { 50% { transform: scale(1.15); opacity: .7; } }
+  .aterrizaje { width: 148px; height: 0; margin: 0 auto; }
+  /* 148px de la foto + espacio para el chip "disponible" que aparece debajo al aterrizar */
+  :global(.viaje-activo) .aterrizaje { height: 148px; margin-bottom: 76px; }
   .h2 { font-size: clamp(40px, 6vw, 72px); }
   .section-lead { margin: 0 auto 32px; }
   /* Ícono de copiar; al copiar cambia por una marca de verificación */

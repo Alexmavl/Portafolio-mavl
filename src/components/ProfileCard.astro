@@ -4,7 +4,7 @@ import { perfil } from "../data/perfil";
 ---
 
 <div class="profile-card">
-  <span class="avatar">
+  <span class="avatar" data-viaje-origen>
     <!-- alt vacío: el nombre ya está escrito justo al lado -->
     <Image src={perfil.foto} alt="" width={224} height={224} loading="eager" fetchpriority="high" />
   </span>
@@ -24,6 +24,8 @@ import { perfil } from "../data/perfil";
   @keyframes cardIn { from { opacity: 0; transform: translateY(18px) scale(.94); } to { opacity: 1; transform: none; } }
   @keyframes bob { 50% { translate: 0 -6px; } }
   .avatar { position: relative; isolation: isolate; flex: none; }
+  /* Con la foto viajera activa, ella ocupa este lugar al inicio (el hueco se conserva) */
+  :global(.viaje-activo) .avatar { visibility: hidden; }
   .avatar :global(img) { width: 112px; height: 112px; border-radius: 50%; object-fit: cover; object-position: 50% 18%; border: 2px solid var(--accent); transition: transform .5s var(--ease-out); }
   .profile-card:hover .avatar :global(img) { transform: scale(1.06) rotate(-4deg); }
   .avatar::after { content: ""; position: absolute; right: 6px; bottom: 6px; width: 20px; height: 20px; border-radius: 50%; background: var(--accent-2); border: 3px solid var(--surface); animation: ping 2.2s ease-out infinite; }

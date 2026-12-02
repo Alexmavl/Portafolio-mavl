@@ -1,3 +1,4 @@
+import { iniciarFotoViajera } from "./foto-viajera";
 import { iniciarNavegacion } from "./navegacion";
 import { iniciarPuntero } from "./puntero";
 import { iniciarRevelado } from "./revelar";
@@ -10,6 +11,7 @@ const modulos: Array<[string, () => void]> = [
   ["scroll", iniciarScroll],
   ["navegación", iniciarNavegacion],
   ["puntero", iniciarPuntero],
+  ["foto viajera", iniciarFotoViajera],
 ];
 
 for (const [nombre, iniciar] of modulos) {

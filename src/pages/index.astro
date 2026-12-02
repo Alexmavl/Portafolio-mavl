@@ -7,6 +7,7 @@ import Stack from "../components/Stack.astro";
 import Certificaciones from "../components/Certificaciones.astro";
 import Contacto from "../components/Contacto.astro";
 import Palabras from "../components/Palabras.astro";
+import FotoViajera from "../components/FotoViajera.astro";
 import { obtenerDestacados, obtenerProyectos } from "../lib/proyectos";
 import { perfil } from "../data/perfil";
 
@@ -37,4 +38,5 @@ const [destacados, todos] = await Promise.all([obtenerDestacados(), obtenerProye
   <Stack />
   <Certificaciones />
   <Contacto />
+  <FotoViajera />
 </Base>
