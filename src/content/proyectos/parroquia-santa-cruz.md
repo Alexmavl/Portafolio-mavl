@@ -1,7 +1,7 @@
 ---
 titulo: Parroquia Santa Cruz
 resumen: Sitio oficial de la Parroquia Santa Cruz de Chiquimulilla. Guía de sacramentos, horarios, comunidades y consulta de registros, sin backend ni base de datos.
-orden: 2
+orden: 3
 destacado: true
 anio: 2026
 rol: Diseño y desarrollo

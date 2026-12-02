@@ -1,7 +1,7 @@
 ---
 titulo: Gestor de Tareas
 resumen: Tablero Kanban para organizar tareas, moverlas entre estados y asignarlas a distintos usuarios, con gestión de usuarios y proyectos.
-orden: 1
+orden: 2
 destacado: true
 rol: Desarrollo full stack
 stack: [".NET Core 9", "C#", "SQL Server"]

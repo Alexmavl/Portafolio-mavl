@@ -1,7 +1,7 @@
 ---
 titulo: Portafolio de Tareas
 resumen: Aplicación web que reúne las tareas de la clase de Desarrollo Web, con enrutamiento, animaciones y despliegue en Vercel.
-orden: 4
+orden: 5
 anio: 2025
 rol: Desarrollo frontend
 stack: ["React 19", "Vite 7", "TypeScript", "Tailwind CSS 4", "React Router 7", "Framer Motion"]

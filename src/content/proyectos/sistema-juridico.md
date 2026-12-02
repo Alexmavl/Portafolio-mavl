@@ -1,8 +1,8 @@
 ---
 titulo: Sistema Jurídico
 resumen: Aplicación web MVC para gestionar clientes y los asuntos legales asignados a cada uno, con CRUD completo sobre SQL Server.
-orden: 3
-destacado: true
+orden: 4
+destacado: false
 anio: 2024
 rol: Desarrollo full stack
 stack: ["C#", "ASP.NET MVC", ".NET Framework", "SQL Server", "JavaScript"]

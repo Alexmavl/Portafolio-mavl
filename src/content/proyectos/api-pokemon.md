@@ -1,7 +1,7 @@
 ---
 titulo: API Pokémon
 resumen: Aplicación que consume la PokeAPI para mostrar información detallada de cada Pokémon, con interfaz moderna y responsiva.
-orden: 6
+orden: 7
 rol: Desarrollo frontend
 stack: ["React", "TypeScript", "Tailwind CSS"]
 imagen: ../../assets/proyectos/poke-api.webp

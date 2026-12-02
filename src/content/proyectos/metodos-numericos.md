@@ -1,7 +1,7 @@
 ---
 titulo: Métodos Numéricos
 resumen: Aplicación en C# que resuelve Newton-Raphson, Secante, Müller y Gauss-Jordan, con inicio de sesión y contraseñas encriptadas.
-orden: 5
+orden: 6
 rol: Desarrollo en equipo
 stack: ["C#", "Encriptación", "UI/UX"]
 imagen: ../../assets/proyectos/metodos-numericos.webp
