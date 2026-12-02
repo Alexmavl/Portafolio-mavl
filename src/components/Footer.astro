@@ -1,5 +1,4 @@
 ---
-import Icono from "./Icono.astro";
 import { perfil } from "../data/perfil";
 
 const anio = new Date().getFullYear();
@@ -7,17 +6,10 @@ const anio = new Date().getFullYear();
 
 <footer>
   <div class="wrap">
-    <span>© {anio} {perfil.nombre} · Íconos: Devicon y Simple Icons</span>
-    <button class="to-top" type="button" data-ir-arriba><Icono nombre="arriba" tamano={16} class="i-arriba" />Volver arriba</button>
+    <span>© {anio} {perfil.nombre}</span>
   </div>
 </footer>
 
 <style>
-  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--faint); font-size: 13px; }
-  .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
-  .to-top { font: 400 13px var(--mono); color: var(--muted); background: none; border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; min-height: 44px; cursor: pointer; transition: color .2s, border-color .2s; }
-  .to-top:hover { color: var(--text); border-color: var(--accent); }
-  .to-top { display: inline-flex; align-items: center; gap: 8px; }
-  .to-top :global(.i-arriba) { transition: transform .3s var(--ease-out); }
-  .to-top:hover :global(.i-arriba) { transform: translateY(-3px); }
+  footer { border-top: 1px solid var(--border); padding: 28px 0; color: var(--faint); font-size: 13px; text-align: center; }
 </style>

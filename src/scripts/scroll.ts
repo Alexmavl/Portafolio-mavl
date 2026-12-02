@@ -12,10 +12,6 @@ let lenis: Lenis | null = null;
 // Los diálogos pausan el scroll suave mientras están abiertos.
 export const pausarScroll = (): void => lenis?.stop();
 export const reanudarScroll = (): void => lenis?.start();
-export const irArriba = (): void => {
-  if (lenis) lenis.scrollTo(0);
-  else window.scrollTo({ top: 0, behavior: reducirMovimiento ? "auto" : "smooth" });
-};
 
 // Altura del header + margen, leída del CSS para no duplicar el valor.
 function desplazamientoAnclas(): number {
@@ -83,5 +79,4 @@ export function iniciarScroll(): void {
   window.addEventListener("resize", () => requestAnimationFrame(actualizar), { passive: true });
   actualizar();
 
-  $$("[data-ir-arriba]").forEach((boton) => boton.addEventListener("click", irArriba));
 }
