@@ -45,8 +45,8 @@ function iniciarMenuMovil(enlaces: HTMLAnchorElement[]): void {
   const abrir = (abierto: boolean) => {
     menu.classList.toggle("is-open", abierto);
     boton.setAttribute("aria-expanded", String(abierto));
+    // El ícono (☰ / ✕) cambia solo con CSS a partir de aria-expanded.
     boton.setAttribute("aria-label", abierto ? "Cerrar menú" : "Abrir menú");
-    boton.textContent = abierto ? "✕" : "☰";
   };
   boton.addEventListener("click", () => abrir(!menu.classList.contains("is-open")));
   enlaces.forEach((a) => a.addEventListener("click", () => abrir(false)));

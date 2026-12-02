@@ -1,0 +1,49 @@
+---
+// Íconos de interfaz (Lucide 1.85.0, ISC) y de marca (Simple Icons 13.21.0, CC0), en src/icons/.
+// Se insertan como SVG en el HTML: no cargan nada extra y toman el color del texto (currentColor).
+// Son decorativos: el texto del botón o su aria-label ya dice qué hace.
+import Descargar from "../icons/download.svg";
+import Correo from "../icons/mail.svg";
+import Copiar from "../icons/copy.svg";
+import Copiado from "../icons/check.svg";
+import Externo from "../icons/external-link.svg";
+import Proyectos from "../icons/folder-code.svg";
+import Inicio from "../icons/house.svg";
+import Arriba from "../icons/arrow-up.svg";
+import Pausar from "../icons/pause.svg";
+import Reanudar from "../icons/play.svg";
+import Menu from "../icons/menu.svg";
+import Cerrar from "../icons/x.svg";
+import GitHub from "../icons/github.svg";
+import LinkedIn from "../icons/linkedin.svg";
+import WhatsApp from "../icons/whatsapp.svg";
+
+const ICONOS = {
+  descargar: Descargar,
+  correo: Correo,
+  copiar: Copiar,
+  copiado: Copiado,
+  externo: Externo,
+  proyectos: Proyectos,
+  inicio: Inicio,
+  arriba: Arriba,
+  pausar: Pausar,
+  reanudar: Reanudar,
+  menu: Menu,
+  cerrar: Cerrar,
+  github: GitHub,
+  linkedin: LinkedIn,
+  whatsapp: WhatsApp,
+} as const;
+
+interface Props {
+  nombre: keyof typeof ICONOS;
+  tamano?: number;
+  class?: string;
+}
+
+const { nombre, tamano = 18, class: clase } = Astro.props;
+const Svg = ICONOS[nombre];
+---
+
+<Svg width={tamano} height={tamano} aria-hidden="true" focusable="false" class:list={["icono", clase]} />

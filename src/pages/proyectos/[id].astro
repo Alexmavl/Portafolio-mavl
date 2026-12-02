@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 import { render } from "astro:content";
 import Base from "../../layouts/Base.astro";
 import Palabras from "../../components/Palabras.astro";
+import Icono from "../../components/Icono.astro";
 import { obtenerProyectos, type Proyecto } from "../../lib/proyectos";
 import { perfil } from "../../data/perfil";
 
@@ -45,8 +46,8 @@ const indice = String(proyecto.data.orden).padStart(2, "0");
         <div class="meta-stack"><dt>stack</dt><dd><ul class="tags">{stack.map((t) => <li>{t}</li>)}</ul></dd></div>
       </dl>
       <div class="acciones" data-enter style="--d:.5s">
-        {demo && <a class="btn btn-primary magnetic" href={demo} target="_blank" rel="noopener noreferrer">Ver en vivo <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
-        {repo && <a class="btn btn-line magnetic" href={repo} target="_blank" rel="noopener noreferrer">Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
+        {demo && <a class="btn btn-primary magnetic" href={demo} target="_blank" rel="noopener noreferrer"><Icono nombre="externo" />Ver en vivo<span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
+        {repo && <a class="btn btn-line magnetic" href={repo} target="_blank" rel="noopener noreferrer"><Icono nombre="github" />Ver código en GitHub<span class="sr-only"> (se abre en una pestaña nueva)</span></a>}
         {privado && <span class="badge-private"><span aria-hidden="true">🔒</span> Código privado: proyecto de trabajo o académico</span>}
       </div>
     </header>

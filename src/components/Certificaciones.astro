@@ -1,6 +1,7 @@
 ---
 import { Image, getImage } from "astro:assets";
 import Palabras from "./Palabras.astro";
+import Icono from "./Icono.astro";
 import { certificaciones } from "../data/perfil";
 
 const ANCHO_DIALOGO_PX = 1400;
@@ -30,7 +31,7 @@ const certificados = await Promise.all(certificaciones.map(async (c) => ({
 
 <!-- data-lenis-prevent: el scroll suave no bloquea el desplazamiento dentro del diálogo -->
 <dialog id="certDialog" aria-labelledby="certTitulo" data-lenis-prevent>
-  <div class="dlg-bar"><b id="certTitulo"></b><button class="icon-btn cerrar" type="button" data-cerrar aria-label="Cerrar certificado">✕</button></div>
+  <div class="dlg-bar"><b id="certTitulo"></b><button class="icon-btn cerrar" type="button" data-cerrar aria-label="Cerrar certificado"><Icono nombre="cerrar" tamano={20} /></button></div>
   <img id="certImg" alt="" />
 </dialog>
 

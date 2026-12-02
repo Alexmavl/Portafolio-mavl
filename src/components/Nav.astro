@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import Icono from "./Icono.astro";
 import { perfil } from "../data/perfil";
 
 interface Props {
@@ -30,8 +31,9 @@ const secciones = [
       <span class="nav-pill" id="navPill" aria-hidden="true"></span>
     </div>
     <!-- Sin precarga: el PDF solo se descarga si se hace clic -->
-    <a class="btn btn-line cv" href={perfil.cv} download data-astro-prefetch="false" aria-label="Descargar CV en PDF">Descargar CV</a>
-    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">☰</button>
+    <a class="btn btn-line cv" href={perfil.cv} download data-astro-prefetch="false" aria-label="Descargar CV en PDF"><Icono nombre="descargar" />Descargar CV</a>
+    <!-- El ícono cambia de ☰ a ✕ según aria-expanded (solo CSS) -->
+    <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú"><Icono nombre="menu" tamano={22} class="i-abrir" /><Icono nombre="cerrar" tamano={22} class="i-cerrar" /></button>
   </nav>
 </header>
 
@@ -48,8 +50,12 @@ const secciones = [
   .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); }
   .nav-pill { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--border); opacity: 0; transition: transform .45s var(--ease-out), width .45s var(--ease-out), opacity .2s; pointer-events: none; }
   .menu-btn { display: none; }
+  .menu-btn :global(.i-cerrar), .menu-btn[aria-expanded="true"] :global(.i-abrir) { display: none; }
+  .menu-btn[aria-expanded="true"] :global(.i-cerrar) { display: block; }
 
   @media (max-width: 720px) {
+    /* En móvil el menú se posiciona respecto al header completo, no a este contenedor */
+    .nav-centro { position: static; }
     .nav-links { display: none; position: absolute; top: var(--nav-h); left: 0; right: 0; flex-direction: column; background: var(--bg); border-bottom: 1px solid var(--border); padding: 12px var(--gutter) 20px; }
     .nav-links:global(.is-open) { display: flex; animation: enter .35s var(--ease-out); }
     .nav-links a { padding: 12px; font-size: 16px; }

@@ -8,11 +8,14 @@
   --text: #e8eaee;
   --muted: #9aa1ad;
   --faint: #7f8693; /* mínimo que pasa WCAG AA (4.5:1) sobre fondo, tarjeta y bg-2 */
-  --accent: #7b93ff;
-  --accent-hover: #93a7ff;
+  /* Acento: azul eléctrico (tono 211°). Un azul más claro o más cercano a 230° se lee como lavanda/morado.
+     --accent-rgb alimenta todos los brillos y halos: cambiar el color es cambiar estas dos líneas. */
+  --accent: #3d9bff;
+  --accent-rgb: 61 155 255;
+  --accent-hover: #66b1ff;
   --on-accent: #0f1115;
   --accent-2: #5ad1b8;
-  --code-key: #7b93ff;
+  --code-key: var(--accent);
   --code-type: #5ad1b8;
   --code-str: #e3b866;
 
@@ -72,7 +75,7 @@ h1, h2, h3, h4 { text-wrap: balance; }
 @media (max-width: 720px) { .grid-proyectos { grid-template-columns: 1fr; } }
 
 /* ===================== Botones y enlaces ===================== */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-sm); font: 500 15px var(--body); cursor: pointer; border: 1px solid transparent; background: none; color: inherit; transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
+.btn { white-space: nowrap; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-sm); font: 500 15px var(--body); cursor: pointer; border: 1px solid transparent; background: none; color: inherit; transition: transform .25s var(--ease-out), background-color .18s, border-color .18s; }
 .btn:hover { transform: translateY(-1px); }
 .btn:active { transform: translateY(1px) scale(.98); }
 .btn-primary { background: var(--accent); color: var(--on-accent); overflow: hidden; }
@@ -89,6 +92,10 @@ h1, h2, h3, h4 { text-wrap: balance; }
 a:hover .arrow, .link:hover .arrow, button:hover .arrow { transform: translateX(4px); }
 .icon-btn { width: 44px; height: 44px; display: grid; place-items: center; border-radius: var(--r-sm); border: 1px solid var(--border-2); background: transparent; color: var(--text); cursor: pointer; font-size: 18px; transition: border-color .2s; }
 .icon-btn:hover { border-color: var(--accent); }
+/* Íconos de los botones (Icono.astro): nunca se encogen y se alinean con el texto */
+.icono { flex: none; display: block; }
+.btn .icono { transition: transform .3s var(--ease-out); }
+.btn:hover .icono { transform: scale(1.12); }
 
 /* Etiquetas de tecnología */
 .tags { display: flex; gap: 6px; flex-wrap: wrap; margin: 0; padding: 0; list-style: none; }
@@ -118,8 +125,8 @@ a:hover .arrow, .link:hover .arrow, button:hover .arrow { transform: translateX(
 
 /* Halo que sigue al puntero dentro de tarjetas (scripts/puntero.ts) */
 .glow { position: relative; isolation: isolate; }
-.glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(123,147,255,.13), transparent 45%); opacity: 0; transition: opacity .3s; z-index: -1; pointer-events: none; }
-.glow::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(123,147,255,.7), transparent 50%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .13), transparent 45%); opacity: 0; transition: opacity .3s; z-index: -1; pointer-events: none; }
+.glow::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .7), transparent 50%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
 .glow:hover::before, .glow:hover::after { opacity: 1; }
 
 /* Íconos oscuros sobre fondo grafito */

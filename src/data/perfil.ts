@@ -26,10 +26,11 @@ export const perfil = {
 } as const;
 
 export const redes = {
-  linkedin: { nombre: "LinkedIn", url: "https://www.linkedin.com/in/marvin-vasquez-27557397/", usuario: "in/marvin-vasquez-27557397" },
-  github: { nombre: "GitHub", url: "https://github.com/Alexmavl", usuario: "github.com/Alexmavl" },
+  linkedin: { nombre: "LinkedIn", icono: "linkedin", url: "https://www.linkedin.com/in/marvin-vasquez-27557397/", usuario: "in/marvin-vasquez-27557397" },
+  github: { nombre: "GitHub", icono: "github", url: "https://github.com/Alexmavl", usuario: "github.com/Alexmavl" },
   whatsapp: {
     nombre: "WhatsApp",
+    icono: "whatsapp",
     url: "https://wa.me/50233585075?text=Hola%20Marvin%2C%20vi%20tu%20portafolio%20y%20me%20gustar%C3%ADa%20contactarte.",
   },
 } as const;
