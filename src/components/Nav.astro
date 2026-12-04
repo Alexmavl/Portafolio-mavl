@@ -27,6 +27,8 @@ const secciones = [
     <div class="nav-centro">
       <ul class="nav-links" id="menu">
         {secciones.map((s) => <li><a href={`${prefijo}#${s.id}`}>{s.etiqueta}</a></li>)}
+        <!-- En móvil el botón "Descargar CV" del header se oculta: aquí va su reemplazo dentro del menú -->
+        <li class="cv-movil"><a class="btn btn-line" href={perfil.cv} download data-astro-prefetch="false" aria-label="Descargar CV en PDF"><Icono nombre="descargar" />Descargar CV</a></li>
       </ul>
       <span class="nav-pill" id="navPill" aria-hidden="true"></span>
     </div>
@@ -50,6 +52,7 @@ const secciones = [
   .nav-links a:hover, .nav-links a[aria-current] { color: var(--text); }
   .nav-pill { position: absolute; top: 0; left: 0; height: 100%; border-radius: var(--r-sm); background: var(--surface); border: 1px solid var(--border); opacity: 0; transition: transform .45s var(--ease-out), width .45s var(--ease-out), opacity .2s; pointer-events: none; }
   .menu-btn { display: none; }
+  .cv-movil { display: none; }
   .menu-btn :global(.i-cerrar), .menu-btn[aria-expanded="true"] :global(.i-abrir) { display: none; }
   .menu-btn[aria-expanded="true"] :global(.i-cerrar) { display: block; }
 
@@ -62,5 +65,7 @@ const secciones = [
     .nav-pill { display: none; }
     .menu-btn { display: grid; }
     .cv { display: none; }
+    .cv-movil { display: block; margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .nav-links .cv-movil a { display: flex; justify-content: center; color: var(--text); }
   }
 </style>

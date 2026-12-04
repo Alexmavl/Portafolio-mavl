@@ -1,5 +1,6 @@
 ---
 import Palabras from "./Palabras.astro";
+import Icono from "./Icono.astro";
 import { ANIO_PRIMER_EMPLEO, certificaciones, educacion, experiencia } from "../data/perfil";
 
 interface Props {
@@ -18,7 +19,7 @@ const cifras = [
 <section class="section" id="experiencia">
   <div class="wrap">
     <p class="eyebrow" data-reveal>02 · experiencia</p>
-    <h2 class="h2 split" data-split><Palabras texto="Trayectoria" /></h2>
+    <h2 class="h2 split" data-split><span class="titulo-icono"><Icono nombre="trayectoria" /></span><Palabras texto="Trayectoria" /></h2>
     <p class="section-lead" data-reveal>De la gestión de tiendas y personal al desarrollo de software: conozco el negocio que el sistema tiene que resolver.</p>
 
     <div class="stats">
