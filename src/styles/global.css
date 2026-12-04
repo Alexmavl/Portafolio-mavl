@@ -123,11 +123,22 @@ a:hover .arrow, .link:hover .arrow, button:hover .arrow { transform: translateX(
 /* Los títulos de la primera pantalla suben al cargar, sin esperar a JavaScript */
 .js .split[data-al-cargar] .w > span { animation: subir .9s var(--ease-out) forwards; animation-delay: calc(var(--i) * 45ms + .1s); }
 
+/* Insignia con ícono al inicio de los títulos de sección; aparece junto con las palabras.
+   Medidas en em: crece con el tamaño de cada título. */
+.titulo-icono { display: inline-grid; place-items: center; width: 1.05em; height: 1.05em; margin-right: .3em; vertical-align: -.14em; border-radius: .26em; color: var(--accent); background: rgb(var(--accent-rgb) / .1); border: 1px solid rgb(var(--accent-rgb) / .3); }
+.titulo-icono .icono { width: .58em; height: .58em; }
+.js .split .titulo-icono { opacity: 0; transform: scale(.6) rotate(-12deg); transition: opacity .5s var(--ease-out), transform .7s var(--ease-out); }
+.js .split.is-in .titulo-icono { opacity: 1; transform: none; }
+
 /* Halo que sigue al puntero dentro de tarjetas (scripts/puntero.ts) */
 .glow { position: relative; isolation: isolate; }
 .glow::before { content: ""; position: absolute; inset: 0; border-radius: inherit; background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .13), transparent 45%); opacity: 0; transition: opacity .3s; z-index: -1; pointer-events: none; }
 .glow::after { content: ""; position: absolute; inset: -1px; border-radius: inherit; padding: 1px; background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgb(var(--accent-rgb) / .7), transparent 50%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude; opacity: 0; transition: opacity .3s; pointer-events: none; }
-.glow:hover::before, .glow:hover::after { opacity: 1; }
+/* Con mouse: al pasar por encima. Solo con (hover: hover): en pantallas táctiles el :hover
+   se activa al tocar y el brillo se queda pegado. Ahí lo enciende scripts/brillo-tactil.ts
+   (clase .is-lit) cuando la tarjeta pasa por el centro de la pantalla. */
+@media (hover: hover) { .glow:hover::before, .glow:hover::after { opacity: 1; } }
+.glow.is-lit::before, .glow.is-lit::after { opacity: 1; }
 
 /* Íconos oscuros sobre fondo grafito */
 img.inv { filter: invert(1) brightness(1.5); }
@@ -143,5 +154,6 @@ img.inv { filter: invert(1) brightness(1.5); }
   }
   [data-enter], .js [data-reveal] { opacity: 1; transform: none; }
   .js .split .w > span { transform: none; }
+  .js .split .titulo-icono { opacity: 1; transform: none; }
   ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }

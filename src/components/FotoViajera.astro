@@ -14,7 +14,7 @@ import { perfil } from "../data/perfil";
 <style>
   /* Solo existe visualmente cuando el efecto está activo (clase en <html>) */
   .viaje-foto { display: none; }
-  :global(.viaje-activo) .viaje-foto { display: block; }
+  :global(.viaje-activo) .viaje-foto, :global(.viaje-movil) .viaje-foto { display: block; }
 
   /* z-index -1: la foto pasa POR DETRÁS de tarjetas, editor y textos;
      en los márgenes y al aterrizar no hay nada encima, así que se ve completa. */
@@ -30,4 +30,11 @@ import { perfil } from "../data/perfil";
   .viaje-estado { position: absolute; top: calc(100% + 16px); left: 50%; translate: -50% 8px; display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; font: 400 13px var(--mono); color: var(--accent-2); border: 1px solid rgb(90 209 184 / .35); background: rgb(90 209 184 / .08); border-radius: 999px; padding: 6px 14px; opacity: 0; transition: opacity .5s var(--ease-out), translate .5s var(--ease-out); }
   .viaje-estado i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent-2); animation: ping 2.2s ease-out infinite; }
   .viaje-foto:global(.aterrizo) .viaje-estado { opacity: 1; translate: -50% 0; transition-delay: .15s; }
+
+  /* Pantallas angostas (sin margen para el viaje): la foto espera oculta encima de su sitio
+     en Contacto y, al aterrizar, cae con un pequeño rebote. "translate" no choca con el
+     "transform" que el script usa para colocarla. */
+  :global(.viaje-movil) .viaje-foto { animation: none; opacity: 0; translate: 0 -160px; transition: opacity .35s var(--ease-out), translate .8s cubic-bezier(.34, 1.45, .64, 1); }
+  :global(.viaje-movil) .viaje-foto:global(.aterrizo) { opacity: 1; translate: 0 0; }
+  :global(.viaje-movil) .viaje-foto:global(.aterrizo) .viaje-estado { transition-delay: .55s; }
 </style>

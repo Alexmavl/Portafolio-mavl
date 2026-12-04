@@ -9,7 +9,7 @@ import { perfil, redes } from "../data/perfil";
     <!-- Lugar donde aterriza la foto viajera; solo ocupa espacio si el efecto está activo -->
     <div class="aterrizaje" data-viaje-destino aria-hidden="true"></div>
     <p class="eyebrow" data-reveal>05 · contacto</p>
-    <h2 class="h2 split" data-split><Palabras texto="¿Tienes un sistema por construir?" /></h2>
+    <h2 class="h2 split" data-split><span class="titulo-icono"><Icono nombre="correo" /></span><Palabras texto="¿Tienes un sistema por construir?" /></h2>
     <p class="section-lead" data-reveal>Escríbeme y te respondo. El clic copia mi correo.</p>
     <div data-reveal>
       <button class="email-btn" type="button" data-email={perfil.email} aria-label={`Copiar correo ${perfil.email}`}><Icono nombre="copiar" tamano={22} class="i-copiar" /><Icono nombre="copiado" tamano={22} class="i-copiado" />{perfil.email}</button>
@@ -59,8 +59,10 @@ import { perfil, redes } from "../data/perfil";
   @keyframes breathe { 50% { transform: scale(1.15); opacity: .7; } }
   .aterrizaje { width: 148px; height: 0; margin: 0 auto; }
   /* 148px de la foto + espacio para el chip "disponible" que aparece debajo al aterrizar */
-  :global(.viaje-activo) .aterrizaje { height: 148px; margin-bottom: 76px; }
+  :global(.viaje-activo) .aterrizaje, :global(.viaje-movil) .aterrizaje { height: 148px; margin-bottom: 76px; }
   .h2 { font-size: clamp(40px, 6vw, 72px); }
+  /* Título centrado: el ícono va arriba, solo, para no robarle ancho a la frase */
+  .h2 :global(.titulo-icono) { display: grid; width: .8em; height: .8em; margin: 0 auto .3em; }
   .section-lead { margin: 0 auto 32px; }
   /* Ícono de copiar; al copiar cambia por una marca de verificación */
   .email-btn { display: inline-flex; align-items: center; gap: 12px; }
