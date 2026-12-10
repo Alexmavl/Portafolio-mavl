@@ -1,6 +1,6 @@
 # Portafolio — Marvin Alexander Vásquez López
 
-Portafolio personal de un Analista Programador en Guatemala: sistemas de gestión con .NET, Node.js, React, SQL Server y PostgreSQL.
+Portafolio personal de un Desarrollador de Software en Guatemala, con experiencia en frontend y backend: sistemas de gestión con .NET, Node.js, React, SQL Server y PostgreSQL.
 
 🌐 **En vivo:** https://marvinvasquezdev.netlify.app
 

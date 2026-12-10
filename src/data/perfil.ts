@@ -8,7 +8,7 @@ import certificadoFreecodecamp from "../assets/certificados/certificado-freecode
 export const perfil = {
   nombre: "Marvin Alexander Vásquez López",
   nombreCorto: "Marvin Vásquez",
-  rol: "Analista Programador",
+  rol: "Desarrollador de Software",
   empresa: "INGUAT",
   ciudad: "Guazacapán",
   pais: "Guatemala",
@@ -52,7 +52,7 @@ export interface Puesto {
 }
 
 export const experiencia: readonly Puesto[] = [
-  { periodo: "Actualidad", cargo: "Analista Programador", empresa: "INGUAT", descripcion: "Desarrollo en C#, .NET, JavaScript, CSS y SQL Server." },
+  { periodo: "Actualidad", cargo: "Desarrollador de Software", empresa: "INGUAT", descripcion: "Levantamiento de requerimientos, diseño, desarrollo, pruebas y despliegue a producción. Experiencia en backend con C#, .NET y SQL Server, y frontend con JavaScript y CSS." },
   { periodo: "2015 – 2021", cargo: "Sub Gerente", empresa: "Construmart San José S.A.", descripcion: "Gestión de tienda, inventario y supervisión de personal." },
   { periodo: "2014 – 2015", cargo: "Aux. Recursos Humanos", empresa: "Ingenio Magdalena", descripcion: "Gestión de contratos, expedientes y control de cuadrillas." },
   { periodo: "2013 – 2014", cargo: "Asesor de Ventas", empresa: "Soporte de Marca S.A.", descripcion: "Asesoría en construcción y gestión de créditos." },
