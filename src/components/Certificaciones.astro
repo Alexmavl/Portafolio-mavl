@@ -16,7 +16,7 @@ const certificados = await Promise.all(certificaciones.map(async (c) => ({
 <section class="section" id="certificaciones">
   <div class="wrap">
     <p class="eyebrow" data-reveal>04 · certificaciones</p>
-    <h2 class="h2 split" data-split><Palabras texto="Certificaciones" /></h2>
+    <h2 class="h2 split" data-split><span class="titulo-icono"><Icono nombre="certificado" /></span><Palabras texto="Certificaciones" /></h2>
     <p class="section-lead" data-reveal>Formación verificable en bases de datos y desarrollo de software.</p>
     <div class="certs">
       {certificados.map((c, i) => (

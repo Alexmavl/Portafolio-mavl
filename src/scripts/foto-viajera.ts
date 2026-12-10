@@ -3,6 +3,7 @@ import { $, reducirMovimiento } from "./entorno";
 // "Foto viajera": la foto del hero baja por la página en zigzag, como por un tobogán.
 // En cada sección viaja por el margen libre, alternando izquierda y derecha,
 // cruza de lado en el espacio entre secciones (con curvas Bézier) y aterriza en Contacto.
+// Sin margen libre (celulares, tablets) no hay viaje: solo el aterrizaje en Contacto.
 
 const SECCIONES = ["proyectos", "experiencia", "stack", "certificaciones"] as const;
 const TAMANO_VIAJE_MAX = 88; // px de la foto mientras viaja
@@ -14,6 +15,7 @@ const GIRO_MAX_GRADOS = 16; // inclinación máxima en las curvas
 const FACTOR_GIRO = 10;
 const ITERACIONES_BISECCION = 20;
 const ESPERA_ENTRADA_PERFIL_MS = 2200;
+const PANTALLA_PARA_ATERRIZAR = 0.7; // en móvil, la foto cae cuando su sitio en Contacto sube a este punto de la pantalla
 
 interface Punto { x: number; y: number; tamano: number }
 interface Tramo { a: Punto; b: Punto; curva: boolean }
@@ -96,9 +98,15 @@ function estadoEn(tramos: Tramo[], y: number): Estado {
   return { x: punto.x, tamano: interpolar(a.tamano, b.tamano, t), giro: limitar(pendiente * FACTOR_GIRO, -GIRO_MAX_GRADOS, GIRO_MAX_GRADOS) };
 }
 
+const colocar = (foto: HTMLElement, x: number, y: number, giro: number, tamano: number) => {
+  foto.style.transform = `translate3d(${x - TAMANO_BASE / 2}px, ${y - window.scrollY - TAMANO_BASE / 2}px, 0) rotate(${giro}deg) scale(${tamano / TAMANO_BASE})`;
+};
+
 export function iniciarFotoViajera(): void {
   const foto = $<HTMLElement>(".viaje-foto");
-  if (reducirMovimiento || !foto) return;
+  const destino = $("[data-viaje-destino]");
+  if (reducirMovimiento || !foto || !destino) return;
+  const raiz = document.documentElement;
 
   let tramos: Tramo[] | null = null;
   let pendiente = false;
@@ -107,15 +115,28 @@ export function iniciarFotoViajera(): void {
   // la foto avanza un poco más rápido para llegar justo al final del scroll.
   let velocidad = 1;
 
+  const dibujarViaje = (recorrido: Tramo[]) => {
+    const yInicio = recorrido[0].a.y;
+    const yFin = recorrido[recorrido.length - 1].b.y;
+    const y = limitar(yInicio + window.scrollY * velocidad, yInicio, yFin);
+    const { x, tamano, giro } = estadoEn(recorrido, y);
+    colocar(foto, x, y, giro, tamano);
+    foto.classList.toggle("aterrizo", y >= yFin);
+  };
+
+  // Pantallas angostas: no hay margen para el viaje. La foto se queda en el hero y,
+  // cuando Contacto entra en pantalla, una copia cae desde arriba y aterriza ahí.
+  const dibujarAterrizaje = () => {
+    const d = posicionEnDocumento(destino);
+    const y = d.y + d.alto / 2;
+    colocar(foto, d.x + d.ancho / 2, y, 0, TAMANO_BASE);
+    foto.classList.toggle("aterrizo", y - window.scrollY < window.innerHeight * PANTALLA_PARA_ATERRIZAR);
+  };
+
   const dibujar = () => {
     pendiente = false;
-    if (!tramos) return;
-    const yInicio = tramos[0].a.y;
-    const yFin = tramos[tramos.length - 1].b.y;
-    const y = limitar(yInicio + window.scrollY * velocidad, yInicio, yFin);
-    const { x, tamano, giro } = estadoEn(tramos, y);
-    foto.style.transform = `translate3d(${x - TAMANO_BASE / 2}px, ${y - window.scrollY - TAMANO_BASE / 2}px, 0) rotate(${giro}deg) scale(${tamano / TAMANO_BASE})`;
-    foto.classList.toggle("aterrizo", y >= yFin);
+    if (tramos) dibujarViaje(tramos);
+    else if (raiz.classList.contains("viaje-movil")) dibujarAterrizaje();
   };
   const pedirDibujo = () => {
     if (pendiente) return;
@@ -124,10 +145,14 @@ export function iniciarFotoViajera(): void {
   };
 
   const recalcular = () => {
-    document.documentElement.classList.remove("viaje-activo");
+    raiz.classList.remove("viaje-activo", "viaje-movil");
     tramos = construirTramos();
-    if (!tramos) return; // sin margen suficiente: la foto se queda quieta en el hero
-    document.documentElement.classList.add("viaje-activo");
+    if (!tramos) {
+      raiz.classList.add("viaje-movil");
+      pedirDibujo();
+      return;
+    }
+    raiz.classList.add("viaje-activo");
     // Con el espacio de aterrizaje ya visible, las posiciones cambian: se miden de nuevo.
     tramos = construirTramos();
     if (!tramos) return;
